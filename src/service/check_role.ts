@@ -14,21 +14,13 @@ export async function checkRole(record: roleSingleType) {
         return
     }
     let res = await roleSessionListApi({roleID: record.id})
-    if (res.code) {
-        Message.error(res.msg)
-        return
-    }
     let sessionID: number
-    if (res.data.list.length > 0) {
+    if (res.data.length > 0) {
         // 选第一个去跳
-        sessionID = res.data.list[0].id
+        sessionID = res.data[0].id
     } else {
         // 调创建会话那个接口
         let res1 = await sessionCreateApi(record.id)
-        if (res1.code) {
-            Message.error(res1.msg)
-            return
-        }
         sessionID = res1.data
         store.getUserRoleHistoryList()
     }

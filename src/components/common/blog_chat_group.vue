@@ -132,10 +132,6 @@ const config = reactive<chatGroupConfigType>({
 
 async function getConfig() {
   let res = await settingsInfoApi("chat") as baseResponse<chatGroupConfigType>
-  // if (res.code) {
-  //   Message.error(res.msg)
-  //   return
-  // }
   Object.assign(config, res.data)
 
   params.limit = config.default_limit
@@ -206,7 +202,8 @@ onUnmounted(() => {
 
 function websocketConnect() {
   // 建立websocket连接
-  socket.value = new WebSocket(`ws://${location.host}/ws/api/chat`)
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'; // 根据页面的协议选择WebSocket协议
+  socket.value = new WebSocket(`${protocol}//${window.location.host}/ws/api/chat`);
   // 接收消息
   socket.value.onmessage = function (event) {
     let _data = event.data

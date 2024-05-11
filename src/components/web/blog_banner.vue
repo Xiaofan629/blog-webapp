@@ -4,7 +4,7 @@
       <div class="slogan">{{ data.slogan }}</div>
       <div class="abstract">
         <template v-if="typeof data.abstract === 'object' && data.abstract.length">
-          <VueTyped :strings="data.abstract" loop>
+          <VueTyped :strings="data.abstract" :typeSpeed="data.abstract_time" loop>
             <span class="typing"></span>
           </VueTyped>
         </template>
@@ -36,12 +36,12 @@ interface BannerType {
   banner_time?: number
   banners: string | imageType[]
   slogan: string
+  abstract_time?: number
 }
 
 interface Props {
   data?: BannerType
 }
-
 const props = defineProps<Props>()
 
 const data = reactive<BannerType>({
@@ -50,6 +50,7 @@ const data = reactive<BannerType>({
   banners: [
     {id: 1, path: "/image/default_banner.png"}
   ],
+  abstract_time: 500,
   slogan: "",
 })
 
@@ -61,6 +62,7 @@ async function getData() {
     data.abstract = props.data.abstract
     data.banner_time = props.data.banner_time
     data.slogan = props.data.slogan
+    data.abstract_time = props.data.abstract_time
     return
   }
   const key = `menus__${location.pathname}`
@@ -73,6 +75,7 @@ async function getData() {
       data.abstract = jsonData.abstract
       data.banner_time = jsonData.banner_time
       data.slogan = jsonData.slogan
+      data.abstract_time = jsonData.abstract_time
       return
     } catch (e) {
     }
@@ -83,6 +86,7 @@ async function getData() {
   data.abstract = res.data.abstract
   data.banner_time = res.data.image_time
   data.slogan = res.data.slogan
+  data.abstract_time = res.data.abstract_time
   sessionStorage.setItem(key, JSON.stringify(data))
 
 }
@@ -90,6 +94,7 @@ async function getData() {
 
 watch(() => props.data, () => {
   getData()
+  console.log(data)
 }, {immediate: true})
 
 

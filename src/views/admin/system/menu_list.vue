@@ -47,7 +47,7 @@ import {defaultMenuForm} from "@/api/menu_api";
 const blogTable = ref()
 const recordData = reactive<menuCreateRequest & { image: imageType[], id?: number }>({
   abstract: [],
-  abstract_time: 7,
+  abstract_time: 500,
   image_time: 7,
   image_sort_list: [],
   path: "",
@@ -62,7 +62,7 @@ const columns = [
   {title: '路径', slotName: 'path'},
   {title: 'slogan', dataIndex: 'slogan'},
   {title: '简介', dataIndex: 'abstract'},
-  {title: 'slogan切换时间', dataIndex: 'image_time'},
+  {title: 'banner切换时间', dataIndex: 'image_time'},
   {title: '简介切换时间', dataIndex: 'abstract_time'},
   {title: 'banner', slotName: 'image'},
   {title: '更新时间', slotName: 'created_at'},

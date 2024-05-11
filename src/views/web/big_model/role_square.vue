@@ -33,10 +33,6 @@ async function getUserScopeEnable() {
     return
   }
   let res = await bigModelUserScopeEnableApi()
-  if (res.code) {
-    // 没有登录
-    return
-  }
   if (res.data.enable) {
     const id = `${Date.now()}`;
     const closeNotification = Notification.info({

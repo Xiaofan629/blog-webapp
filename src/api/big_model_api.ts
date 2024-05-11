@@ -64,7 +64,7 @@ export interface autoReplyType {
 }
 
 // 自动回复列表
-export function autoReplyListApi(params?: paramsType): Promise<baseResponse<listDataType<autoReplyType>>> {
+export function autoReplyListApi(params?: paramsType): Promise<baseResponse<autoReplyType[]>> {
     return useAxios.get("/api/big_model/auto_reply", {params})
 }
 
@@ -85,7 +85,7 @@ export interface bigModelRoleTagType {
 
 
 // 获取角色标签列表
-export function bigModelRoleTagListApi(params?: paramsType): Promise<baseResponse<listDataType<bigModelRoleTagType>>> {
+export function bigModelRoleTagListApi(params?: paramsType): Promise<baseResponse<bigModelRoleTagType[]>> {
     return useAxios.get("/api/big_model/tags", {params})
 }
 
@@ -112,7 +112,7 @@ export interface bigModelRoleType {
 }
 
 // 获取角色列表
-export function bigModelRoleListApi(params?: paramsType): Promise<baseResponse<listDataType<bigModelRoleType>>> {
+export function bigModelRoleListApi(params?: paramsType): Promise<baseResponse<bigModelRoleType[]>> {
     return useAxios.get("/api/big_model/roles", {params})
 }
 
