@@ -23,14 +23,14 @@
       </Input>
     </FormItem>
     <Button type="primary" @click="login">登录</Button>
-    <!-- <div class="other-login">
+    <div class="other-login">
       <div class="label">第三方登录</div>
       <div class="icons">
         <a href="javascript:void (0)" @click="qqLogin">
           <img src="/image/icon/qq.png" alt="">
         </a>
       </div>
-    </div> -->
+    </div>
   </Form>
 </template>
 
