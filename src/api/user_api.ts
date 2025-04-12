@@ -23,7 +23,7 @@ export function loginQQPathApi(): Promise<baseResponse<string>> {
 }
 
 export function qqLoginApi(code: string): Promise<baseResponse<string>> {
-    return useAxios.post("/api/login", null, {params: {code}})
+    return useAxios.post("/api/qq_login", null, {params: {code}})
 }
 
 export interface userInfoType {

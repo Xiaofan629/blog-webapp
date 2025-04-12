@@ -99,7 +99,6 @@ async function qqLogin() {
   localStorage.setItem("redirectPath", path)
 
   window.open(res.data, "_self")
-
 }
 
 </script>
