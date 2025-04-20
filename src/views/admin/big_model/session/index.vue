@@ -16,21 +16,21 @@
             <div class="user_item">
               <a-checkbox v-if="isManage" :value="item.id"></a-checkbox>
               <div class="avatar">
-                <img :src="item.userAvatar" alt="">
+                <img :src="item.user_avatar" alt="">
               </div>
               <div class="container">
                 <div class="date">{{ dateTimeFormat(item.created_at) }}</div>
-                <div class="content">{{ item.userContent }}</div>
+                <div class="content">{{ item.user_content }}</div>
               </div>
             </div>
             <div class="bot_item">
               <div class="avatar">
-                <img :src="item.botAvatar" alt="">
+                <img :src="item.bot_avatar" alt="">
               </div>
               <div class="container">
                 <div class="date">{{ dateTimeFormat(item.created_at) }}</div>
                 <div class="content">
-                  <MdPreview :model-value="item.botContent" :theme="store.themeString"></MdPreview>
+                  <MdPreview :model-value="item.bot_content" :theme="store.themeString"></MdPreview>
                 </div>
               </div>
             </div>
@@ -64,10 +64,10 @@ const store = useStore()
 const blogTable = ref()
 const columns = [
   { title: '用户名称', dataIndex: 'nick_name' },
-  { title: '会话', dataIndex: 'sessionName' },
-  { title: '角色', dataIndex: 'roleName' },
-  { title: '对话次数', dataIndex: 'chatCount' },
-  { title: '最后一次聊天内容', dataIndex: 'lastContent' },
+  { title: '会话', dataIndex: 'session_name' },
+  { title: '角色', dataIndex: 'role_name' },
+  { title: '对话次数', dataIndex: 'chat_count' },
+  { title: '最后一次聊天内容', dataIndex: 'last_content' },
   { title: '创建时间', slotName: 'created_at' },
   { title: '操作', slotName: 'action' },
 ]
@@ -85,14 +85,14 @@ const allIDList = ref<number[]>([])
 
 async function showSession(record: bigModelSessionType) {
   visible.value = true
-  drawerTitle.value = `${record.nick_name}-${record.roleName} 会话详情`
+  drawerTitle.value = `${record.nick_name}-${record.role_name} 会话详情`
   activeSessionID.value = record.id
   getData()
 
 }
 
 async function getData() {
-  let res = await bigModelChatListApi({ sessionID: activeSessionID.value })
+  let res = await bigModelChatListApi({ session_id: activeSessionID.value })
   data.list = res.data
   data.total_size = res.paging.total_size
   allIDList.value = []

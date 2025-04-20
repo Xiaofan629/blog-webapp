@@ -23,9 +23,9 @@
             <a-form-item  label="消耗积分">
               <a-input-number v-model="form.scope" placeholder="消耗积分"></a-input-number>
             </a-form-item>
-            <a-form-item field="tagList" label="角色标签" :rules="[{required:true,message:'请选择角色标签'}]"
+            <a-form-item field="tag_list" label="角色标签" :rules="[{required:true,message:'请选择角色标签'}]"
                          :validate-trigger="['blur']">
-              <a-select v-model="form.tagList" multiple placeholder="角色标签" :options="tagOptions"></a-select>
+              <a-select v-model="form.tag_list" multiple placeholder="角色标签" :options="tagOptions"></a-select>
             </a-form-item>
             <a-form-item field="abstract" label="角色简介" :rules="[{required:true,message:'请输入角色简介'}]"
                          :validate-trigger="['blur']">
@@ -43,7 +43,7 @@
                           :auto-size="{minRows: 5, maxRows: 8}"></a-textarea>
             </a-form-item>
             <a-form-item label="自动回复">
-              <a-switch v-model="form.autoReply"></a-switch>
+              <a-switch v-model="form.auto_reply"></a-switch>
             </a-form-item>
             <a-form-item label="是否启用">
               <a-switch v-model="form.enable"></a-switch>
@@ -71,8 +71,8 @@
       <template #enable="{record}:{record: bigModelRoleType}">
         <a-switch :model-value="record.enable"></a-switch>
       </template>
-      <template #autoReply="{record}:{record: bigModelRoleType}">
-        <a-switch :model-value="record.autoReply"></a-switch>
+      <template #auto_reply="{record}:{record: bigModelRoleType}">
+        <a-switch :model-value="record.auto_reply"></a-switch>
       </template>
       <template #icon="{record}:{record: bigModelRoleType}">
         <a-image width="40px" height="40px" :src="record.icon"></a-image>
@@ -129,8 +129,8 @@ const form = reactive<bigModelRoleType>({
   scope: 2,
   prologue: "",
   prompt: "",
-  autoReply: false,
-  tagList: []
+  auto_reply: false,
+  tag_list: []
 })
 
 const emptyForm = {
@@ -143,8 +143,8 @@ const emptyForm = {
   scope: 2,
   prologue: "",
   prompt: "",
-  autoReply: false,
-  tagList: []
+  auto_reply: false,
+  tag_list: []
 }
 
 const blogTable = ref()
@@ -157,7 +157,7 @@ const columns = [
   {title: '消耗积分', dataIndex: 'scope'},
   {title: '对话开场白', slotName: 'prologue'},
   {title: '角色设定', slotName: 'prompt'},
-  {title: '是否启用自动回复', slotName: 'autoReply'},
+  {title: '是否启用自动回复', slotName: 'auto_reply'},
   {title: '添加时间', slotName: 'created_at'},
   {title: '操作', slotName: 'action'},
 ]
@@ -174,12 +174,12 @@ function edit(record: bigModelRoleType) {
   form.scope = record.scope
   form.prologue = record.prologue
   form.prompt = record.prompt
-  form.autoReply = record.autoReply
-  let tagList = []
+  form.auto_reply = record.auto_reply
+  let tag_list = []
   for (const tag of record.tags) {
-    tagList.push(tag.id)
+    tag_list.push(tag.id)
   }
-  form.tagList = tagList
+  form.tag_list = tag_list
   visible.value = true
 }
 

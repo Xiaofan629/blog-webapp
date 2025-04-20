@@ -8,7 +8,7 @@ import {MdPreview} from "md-editor-v3";
 import {useStore} from "@/stores";
 import {Message} from "@arco-design/web-vue";
 import {bigModelUsableApi} from "@/api/big_model_api";
-import {settingsInfoUpdateApi} from "@/api/settings_api";
+import {bigModelSettingsUpdateApi} from "@/api/big_model_api";
 
 const store = useStore()
 const form = reactive<bigModelSettingsType>({
@@ -39,7 +39,7 @@ async function getData() {
 
 
 async function update() {
-  let res = await settingsInfoUpdateApi('big_model', form)
+  let res = await bigModelSettingsUpdateApi(form)
   Message.success("更新成功")
   getData()
 }

@@ -21,6 +21,11 @@ export function bigModelSettingsApi(): Promise<baseResponse<bigModelSettingsType
     return useAxios.get("/api/big_model/setting")
 }
 
+// 更新大模型配置
+export function bigModelSettingsUpdateApi(data: bigModelSettingsType): Promise<baseResponse<string>> {
+    return useAxios.put("/api/big_model/setting", data)
+}
+
 // 大模型列表
 export interface bigModelUsableType {
     label: string
@@ -60,7 +65,7 @@ export interface autoReplyType {
     name: string
     mode: number // 匹配模式  1 精确匹配  2 模糊匹配  3 前缀匹配  4 正则匹配
     rule: string // 匹配规则
-    replyContent: string
+    reply_content: string
 }
 
 // 自动回复列表
@@ -107,8 +112,8 @@ export interface bigModelRoleType {
     scope: number // 角色消耗的积分
     prologue: string // 角色开场白
     prompt: string // 角色限定词
-    autoReply: boolean // 是否启用自动回复
-    tagList: number[] // 标签列表
+    auto_reply: boolean // 是否启用自动回复
+    tag_list: number[] // 标签列表
 }
 
 // 获取角色列表
@@ -143,10 +148,10 @@ export interface bigModelSessionType {
     created_at: string
     user_id: number
     nick_name: string
-    sessionName: string // 会话名称
-    roleName: string // 角色名称
-    chatCount: number // 对话个数
-    lastContent: string // 最后一次对话内容
+    session_name: string // 会话名称
+    role_name: string // 角色名称
+    chat_count: number // 对话个数
+    last_content: string // 最后一次对话内容
 }
 
 // 会话列表
@@ -156,17 +161,17 @@ export function bigModelSessionListApi(params?: paramsType): Promise<baseRespons
 
 // 查对话列表的入参
 export interface chatListRequestType extends paramsType {
-    sessionID: number
+    session_id: number
 }
 
 // 对话列表返回的类型
 export interface bigModelchatListType {
     id: number
     created_at: string
-    userContent: string // 用户发的内容
-    userAvatar: string // 用户头像
-    botContent: string // 机器人回复的内容
-    botAvatar: string // 角色头像
+    user_content: string // 用户发的内容
+    user_avatar: string // 用户头像
+    bot_content: string // 机器人回复的内容
+    bot_avatar: string // 角色头像
     status: boolean // 是否回复
 }
 
@@ -196,7 +201,7 @@ export interface roleSingleType {
 export interface squareType {
     id: number
     title: string
-    roleList: roleSingleType[]
+    role_list: roleSingleType[]
 }
 
 // 角色广场列表
@@ -218,26 +223,21 @@ export interface roleSessionType {
 
 // 请求角色会话列表的入参
 export interface roleSessionRequest extends paramsType {
-    roleID: number
+    role_id: number
 }
 
 export function roleSessionListApi(params: roleSessionRequest): Promise<baseResponse<roleSessionType[]>> {
     return useAxios.get("/api/big_model/role_sessions", {params})
 }
 
-// 角色会话列表
-// export const roleSessionListApi: (params: roleSessionRequest) => Promise<baseResponse<listDataType<roleSessionType>>> = cacheRequest(
-//     (params: roleSessionRequest) => useAxios.get("/api/big_model/role_sessions", {params})
-// )
-
 // 创建会话
-export function sessionCreateApi(roleID: number): Promise<baseResponse<number>> {
-    return useAxios.post("/api/big_model/session", {roleID})
+export function sessionCreateApi(role_id: number): Promise<baseResponse<number>> {
+    return useAxios.post("/api/big_model/session", {role_id})
 }
 
 // 修改会话名称的入参
 export interface sessionNameUpdateRequest {
-    sessionID: number // 会话id
+    session_id: number // 会话id
     name: string // 新的会话名称
 }
 
@@ -259,7 +259,7 @@ export interface roleDetailType {
     name: string
     abstract: string
     tags: tagType[]
-    chatCount: number // 这个角色的对话个数
+    chat_count: number // 这个角色的对话个数
 }
 
 // 角色详情
@@ -269,7 +269,7 @@ export function roleDetailApi(id: number): Promise<baseResponse<roleDetailType>>
 
 export interface chatSSEParams{
     token: string
-    sessionID: number
+    session_id: number
     content: string
 }
 

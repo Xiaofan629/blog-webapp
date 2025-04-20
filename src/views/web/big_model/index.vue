@@ -25,7 +25,7 @@ watch(() => store.isLogin, () => {
           <router-link :to="{name: 'role_square'}">角色广场</router-link>
         </div>
         <div class="role_list">
-          <div :class="{item: true, active: Number(route.query.roleID) === item.id}" @click="checkRole(item)"
+          <div :class="{item: true, active: Number(route.query.role_id) === item.id}" @click="checkRole(item)"
                v-for="item in store.userRoleHistoryList">
             <img class="avatar" :src="item.icon" alt="">
             <div class="content">

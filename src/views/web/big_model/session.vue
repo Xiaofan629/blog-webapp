@@ -29,7 +29,7 @@ const data = reactive<listDataType<roleSessionType>>({
 })
 
 const form = reactive<sessionNameUpdateRequest>({
-  sessionID: 0,
+  session_id: 0,
   name: "",
 })
 
@@ -40,18 +40,18 @@ const detail = reactive<roleDetailType>({
   name: "",
   abstract: "",
   tags: [],
-  chatCount: 0,
+  chat_count: 0,
 })
 
 async function getRoleDetail() {
-  let res = await roleDetailApi(Number(route.query.roleID))
+  let res = await roleDetailApi(Number(route.query.role_id))
   Object.assign(detail, res.data)
 }
 
 
 async function getSessionList() {
-  const roleID = Number(route.query.roleID)
-  let res = await roleSessionListApi({ roleID: roleID })
+  const role_id = Number(route.query.role_id)
+  let res = await roleSessionListApi({ role_id: role_id })
   data.list = res.data
   data.total_size = res.paging.total_size
 }
@@ -60,7 +60,7 @@ const visible = ref(false)
 const formRef = ref()
 
 function edit(record: roleSessionType) {
-  form.sessionID = record.id
+  form.session_id = record.id
   form.name = record.name
   visible.value = true
 }
@@ -91,8 +91,8 @@ async function remove(record: roleSessionType) {
     router.push({
       name: route.name as string,
       query: {
-        roleID: route.query.roleID,
-        sessionID: data.list[0].id,
+        role_id: route.query.role_id,
+        session_id: data.list[0].id,
       }
     })
     return
@@ -108,15 +108,15 @@ function checkSession(record: roleSessionType) {
   router.push({
     name: route.name as string,
     query: {
-      roleID: route.query.roleID,
-      sessionID: record.id,
+      role_id: route.query.role_id,
+      session_id: record.id,
     }
   })
 }
 
 // 监听角色变化
-watch(() => route.query.roleID, () => {
-  if (isNaN(Number(route.query.roleID))) {
+watch(() => route.query.role_id, () => {
+  if (isNaN(Number(route.query.role_id))) {
     return
   }
 
@@ -134,7 +134,7 @@ const allIDList = ref<number[]>([])
 const useIDList = ref<number[]>([])
 
 async function getData() {
-  let res = await bigModelChatListApi({ sessionID: Number(route.query.sessionID) })
+  let res = await bigModelChatListApi({ session_id: Number(route.query.session_id) })
   chatData.total_size = res.paging.total_size
   chatData.list = res.data
   allIDList.value = []
@@ -146,8 +146,8 @@ async function getData() {
 const isManage = ref<boolean>(false)
 
 // 监听会话变化
-watch(() => route.query.sessionID, () => {
-  if (isNaN(Number(route.query.sessionID))) {
+watch(() => route.query.session_id, () => {
+  if (isNaN(Number(route.query.session_id))) {
     return
   }
   getData()
@@ -156,7 +156,7 @@ watch(() => route.query.sessionID, () => {
 
 // 创建会话
 async function createSession() {
-  let res = await sessionCreateApi(Number(route.query.roleID))
+  let res = await sessionCreateApi(Number(route.query.role_id))
   if (res.is_success === false) {
     Message.error("创建失败")
     return
@@ -169,15 +169,15 @@ async function createSession() {
   router.push({
     name: route.name as string,
     query: {
-      roleID: route.query.roleID,
-      sessionID: res.data,
+      role_id: route.query.role_id,
+      session_id: res.data,
     }
   })
 }
 
 const chatParams = reactive<chatSSEParams>({
   token: store.userInfo.token,
-  sessionID: 0,
+  session_id: 0,
   content: "",
 })
 
@@ -208,14 +208,14 @@ function chatSend() {
     id: 0,
     created_at: new Date().toLocaleString(),
     status: false,
-    userContent: chatParams.content,
-    userAvatar: store.userInfo.avatar,
-    botAvatar: detail.icon,
-    botContent: "",
+    user_content: chatParams.content,
+    user_avatar: store.userInfo.avatar,
+    bot_avatar: detail.icon,
+    bot_content: "",
   })
   chatData.list.push(chatItem)
-  chatParams.sessionID = Number(route.query.sessionID)
-  const eventSource = new EventSource(`/api/big_model/chat_sse?token=${chatParams.token}&sessionID=${chatParams.sessionID}&content=${chatParams.content}`)
+  chatParams.session_id = Number(route.query.session_id)
+  const eventSource = new EventSource(`/api/big_model/chat_sse?token=${chatParams.token}&session_id=${chatParams.session_id}&content=${chatParams.content}`)
   eventSource.onopen = function () {
     chatParams.content = ""
     chatItem.status = true
@@ -224,11 +224,11 @@ function chatSend() {
     const data: baseResponse<string> = JSON.parse(ev.data)
     if (data.is_success === false) {
       // Message.error(data.msg)
-      chatItem.botContent = data.error.msg
+      chatItem.bot_content = data.error.msg
       return
     }
 
-    chatItem.botContent += data.data
+    chatItem.bot_content += data.data
   }
 
   eventSource.onerror = function (ev: Event) {
@@ -284,21 +284,21 @@ async function chatRemove() {
             <div class="user_item">
               <a-checkbox v-if="isManage" :value="item.id"></a-checkbox>
               <div class="avatar">
-                <img :src="item.userAvatar" alt="">
+                <img :src="item.user_avatar" alt="">
               </div>
               <div class="container">
                 <div class="date">{{ dateTimeFormat(item.created_at) }}</div>
-                <div class="content">{{ item.userContent }}</div>
+                <div class="content">{{ item.user_content }}</div>
               </div>
             </div>
             <div class="bot_item">
               <div class="avatar">
-                <img :src="item.botAvatar" alt="">
+                <img :src="item.bot_avatar" alt="">
               </div>
               <div class="container">
                 <div class="date">{{ dateTimeFormat(item.created_at) }}</div>
                 <div class="content">
-                  <MdPreview :model-value="item.botContent" :theme="store.themeString"></MdPreview>
+                  <MdPreview :model-value="item.bot_content" :theme="store.themeString"></MdPreview>
                 </div>
               </div>
             </div>
@@ -320,14 +320,14 @@ async function chatRemove() {
           <img :src="detail.icon" alt="">
           <div class="info">
             <div class="name">{{ detail.name }}</div>
-            <div class="count">共{{ detail.chatCount }}条对话</div>
+            <div class="count">共{{ detail.chat_count }}条对话</div>
           </div>
         </div>
         <a-typography-text class="abs" :ellipsis="{ rows: 2 }">{{ detail.abstract }}</a-typography-text>
       </div>
       <div class="session_list">
         <a-button class="add_session" type="outline" @click="createSession" long>创建新会话</a-button>
-        <div :class="{ item: true, active: item.id === Number(route.query.sessionID) }" @click="checkSession(item)"
+        <div :class="{ item: true, active: item.id === Number(route.query.session_id) }" @click="checkSession(item)"
           v-for="item in data.list">
           <IconMessage class="msg" />
           <div class="name">{{ item.name }}</div>

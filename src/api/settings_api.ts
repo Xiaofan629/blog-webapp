@@ -71,7 +71,7 @@ export interface gaodeType {
 }
 
 
-export type settingsName = "qq" | "email" | "aliyun" | "jwt" | "chat" | "gaode" | "big_model"
+export type settingsName = "qq" | "email" | "aliyun" | "jwt" | "chat" | "gaode"
 
 export type settingsType = emailType | qqType | jwtType | aliyunType | chatGroupConfigType | gaodeType | bigModelSettingsType
 

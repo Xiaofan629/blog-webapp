@@ -14,9 +14,9 @@
                      :validate-trigger="['blur']">
           <a-textarea v-model="form.rule" placeholder="规则" :auto-size="{minRows: 3, maxRows: 5}"></a-textarea>
         </a-form-item>
-        <a-form-item field="replyContent" label="回复内容" :rules="[{required:true,message:'请输入回复内容'}]"
+        <a-form-item field="reply_content" label="回复内容" :rules="[{required:true,message:'请输入回复内容'}]"
                      :validate-trigger="['blur']">
-          <a-textarea v-model="form.replyContent" placeholder="回复内容"
+          <a-textarea v-model="form.reply_content" placeholder="回复内容"
                       :auto-size="{minRows: 4, maxRows: 5}"></a-textarea>
         </a-form-item>
       </a-form>
@@ -50,8 +50,17 @@ const form = reactive<autoReplyType>({
   name: "",
   mode: 1,
   rule: "",
-  replyContent: "",
+  reply_content: "",
 })
+
+const defaultForm = {
+  id: 0,
+  name: "",
+  mode: 1,
+  rule: "",
+  reply_content: "",
+}
+
 // 1 精确匹配，2 模糊匹配，3 前缀匹配，4 正则匹配
 interface ModeDict {
   [key: number]: string;
@@ -81,7 +90,7 @@ const columns = [
     }
   },
   {title: '规则', dataIndex: 'rule'},
-  {title: '回复内容', dataIndex: 'replyContent'},
+  {title: '回复内容', dataIndex: 'reply_content'},
   {title: '添加时间', slotName: 'created_at'},
   {title: '操作', slotName: 'action'},
 ]
@@ -93,7 +102,7 @@ function edit(record: autoReplyType) {
   form.name = record.name
   form.mode = record.mode
   form.rule = record.rule
-  form.replyContent = record.replyContent
+  form.reply_content = record.reply_content
   visible.value = true
 }
 
@@ -108,6 +117,7 @@ async function ok() {
   let res = await autoReplyUpdateApi(form)
   Message.success("操作成功")
   visible.value = false
+  Object.assign(form, defaultForm)
   blogTable.value.getList()
 }
 

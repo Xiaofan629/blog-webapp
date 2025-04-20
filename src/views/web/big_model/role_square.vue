@@ -16,15 +16,15 @@ import type {VNode} from "vue";
 
 const store = useStore()
 const router = useRouter()
-const tagList = ref<squareType[]>([])
+const tag_list = ref<squareType[]>([])
 const useRoleList = ref<roleSingleType[]>([])
 const activeTag = ref<number>(0)
 
 async function getData() {
   let res = await squareListApi()
-  tagList.value = res.data
-  if (tagList.value.length > 0) {
-    checkTag(tagList.value[0])
+  tag_list.value = res.data
+  if (tag_list.value.length > 0) {
+    checkTag(tag_list.value[0])
   }
 }
 
@@ -66,7 +66,7 @@ getUserScopeEnable()
 getData()
 
 function checkTag(record: squareType) {
-  useRoleList.value = record.roleList
+  useRoleList.value = record.role_list
   activeTag.value = record.id
 }
 
@@ -81,7 +81,7 @@ function checkTag(record: squareType) {
     </div>
     <div class="role_tags">
       <span :class="{item: true, active: item.id === activeTag}" @click="checkTag(item)"
-            v-for="item in tagList">{{ item.title }}</span>
+            v-for="item in tag_list">{{ item.title }}</span>
     </div>
     <div class="role_list">
       <div class="item" @click="checkRole(item)" v-for="item in useRoleList">

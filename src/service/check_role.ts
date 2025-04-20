@@ -13,23 +13,23 @@ export async function checkRole(record: roleSingleType) {
         Message.warning("请登录")
         return
     }
-    let res = await roleSessionListApi({roleID: record.id})
-    let sessionID: number
+    let res = await roleSessionListApi({role_id: record.id})
+    let session_id: number
     if (res.data.length > 0) {
         // 选第一个去跳
-        sessionID = res.data[0].id
+        session_id = res.data[0].id
     } else {
         // 调创建会话那个接口
         let res1 = await sessionCreateApi(record.id)
-        sessionID = res1.data
+        session_id = res1.data
         store.getUserRoleHistoryList()
     }
 
     router.push({
         name: "role_session",
         query: {
-            roleID: record.id,
-            sessionID: sessionID,
+            role_id: record.id,
+            session_id: session_id,
         }
     })
 }

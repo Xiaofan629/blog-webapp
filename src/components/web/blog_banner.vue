@@ -94,7 +94,6 @@ async function getData() {
 
 watch(() => props.data, () => {
   getData()
-  console.log(data)
 }, {immediate: true})
 
 

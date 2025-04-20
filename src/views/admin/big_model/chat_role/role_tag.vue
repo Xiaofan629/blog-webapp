@@ -45,6 +45,12 @@ const form = reactive<bigModelRoleTagType>({
   roleCount: 0,
 })
 
+const defaultForm = {
+  id: 0,
+  title: "",
+  color: "",
+  roleCount: 0,
+}
 
 const blogTable = ref()
 const columns = [
@@ -80,6 +86,7 @@ async function ok() {
   if (val) return false
   let res = await bigModelRoleTagUpdateApi(form)
   Message.success("操作成功")
+  Object.assign(form, defaultForm)
   visible.value = false
   blogTable.value.getList()
 }
