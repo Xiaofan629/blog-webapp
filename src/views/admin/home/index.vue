@@ -132,10 +132,24 @@ interface updateLogType {
 
 const updateLogList: updateLogType[] = [
   {
-    title: " 博客初上线",
-    created_at: "2024-4-30",
+    title: "博客初开发",
+    created_at: "2024-4-24",
     items: [
       "技术栈：gin + vue3",
+    ]
+  },
+  {
+    title: "博客正式部署上线",
+    created_at: "2025-3-31",
+    items: [
+      "包含 用户、文章、评论、图片、聊天室、系统管理等模块",
+    ]
+  },
+  {
+    title: "博客新增大模型模块",
+    created_at: "2025-4-21",
+    items: [
+      "新增大模型模块，支持多种自定义大模型的对话",
     ]
   }
 ]
