@@ -22,6 +22,8 @@ async function getData(){
   let res = await newsListApi({
     id: "KqndgxeLl9",
     size: 1,
+    type: "hot",
+    page: 1,
   })
   Object.assign(data, res.data[0])
 }

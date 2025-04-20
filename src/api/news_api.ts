@@ -11,6 +11,8 @@ export interface newsType {
 export interface newsParamsType{
     id: string
     size: number
+    type: string
+    page: number
 }
 
 

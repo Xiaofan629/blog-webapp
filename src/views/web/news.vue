@@ -53,48 +53,50 @@ const newsAside: newsAsideType[] = [
   {
     name: '微博',
     id: 'KqndgxeLl9',
-    font: '/image/new/weibo.png'
+    font: '/image/new/weibo.png',
   },
   {
     name: '知乎',
     id: 'mproPpoq6O',
-    font: '/image/new/zhihu.png'
+    font: '/image/new/zhihu.png',
   },
   {
     name: '哔哩哔哩',
     id: '74KvxwokxM',
-    font: '/image/new/bilibili.png'
+    font: '/image/new/bilibili.png',
   },
   {
     name: '微信',
     id: 'WnBe01o371',
-    font: '/image/new/weixin.png'
+    font: '/image/new/weixin.png',
   },
   {
     name: '百度',
     id: 'Jb0vmloB1G',
-    font: '/image/new/baidu.png'
+    font: '/image/new/baidu.png',
   },
   {
     name: '36氪',
     id: 'Q1Vd5Ko85R',
-    font: '/image/new/36ker.png'
+    font: '/image/new/36ker.png',
   },
   {
     name: '抖音',
     id: 'DpQvNABoNE',
-    font: '/image/new/douyin.png'
+    font: '/image/new/douyin.png',
   },
   {
     name: '拼多多',
     id: 'ARe1QZ2e7n',
-    font: '/image/new/pingduoduo.png'
+    font: '/image/new/pingduoduo.png',
   }
 ]
 
 const params = reactive({
   id: "KqndgxeLl9",
   size: 50,
+  type: "hot",
+  page: 1
 })
 
 
