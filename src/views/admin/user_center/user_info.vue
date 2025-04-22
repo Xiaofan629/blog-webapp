@@ -41,7 +41,7 @@
           <span>{{ form.sign_status }}</span>
         </a-form-item>
         <a-form-item label="用户积分">
-          <span>{{ form.integral }}</span>
+          <span>{{ form.scope }}</span>
         </a-form-item>
       </a-form>
       <blog_title title="操作"></blog_title>
@@ -140,7 +140,7 @@ const form = reactive<userInfoType>({
   role: "",
   role_id: 0,
   sign_status: "邮箱",
-  integral: 0,
+  scope: 0,
   sign: "",
   link: "",
 })

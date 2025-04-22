@@ -106,7 +106,8 @@ export interface bigModelRoleType {
     created_at: string
     name: string
     enable: boolean // 是否启用角色
-    icon: string // 角色图标
+    image: string // 角色图标
+    image_id: number // 角色图标ID
     abstract: string // 角色简介
     tags: bigModelRoleTagType[]
     scope: number // 角色消耗的积分
@@ -135,12 +136,6 @@ export function bigModelRoleUpdateApi(data: bigModelRoleType): Promise<baseRespo
 export function bigModelRoleTagOptionsApi(): Promise<baseResponse<optionsResponse<number>[]>> {
     return useAxios.get("/api/big_model/tags/options")
 }
-
-// 角色icon列表
-export function bigModelRoleIconOptionsApi(): Promise<baseResponse<optionsResponse<string>[]>> {
-    return useAxios.get("/api/big_model/icons/options")
-}
-
 
 // 会话类型
 export interface bigModelSessionType {
@@ -194,7 +189,7 @@ export interface roleSingleType {
     id: number
     name: string
     abstract: string
-    icon: string
+    image: string
 }
 
 // 角色广场列表
@@ -255,7 +250,7 @@ export function sessionRemoveApi(id: number): Promise<baseResponse<string>> {
 export interface roleDetailType {
     id: number
     created_at: string
-    icon: string
+    image: string
     name: string
     abstract: string
     tags: tagType[]

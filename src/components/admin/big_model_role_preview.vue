@@ -21,7 +21,7 @@ const store = useStore()
     <div class="body">
       <div class="item">
         <div class="avatar">
-          <img :src="props.data.icon"
+          <img :src="props.data.image"
               alt="">
         </div>
         <div class="main">
@@ -74,11 +74,12 @@ const store = useStore()
       .avatar {
         width: 40px;
         height: 40px;
+        flex-shrink: 0;
 
         img {
           width: 100%;
           height: 100%;
-          object-fit: cover;
+          object-fit: contain;
           border-radius: 50%;
         }
       }

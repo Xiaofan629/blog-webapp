@@ -30,3 +30,4 @@ debug/
 .history/
 test.go
 *.zip
+package-lock.json

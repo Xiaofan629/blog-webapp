@@ -107,6 +107,7 @@ function edit(record: autoReplyType) {
 }
 
 function add() {
+  Object.assign(form, defaultForm)
   visible.value = true
 }
 const formRef = ref()

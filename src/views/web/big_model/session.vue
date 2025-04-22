@@ -36,7 +36,7 @@ const form = reactive<sessionNameUpdateRequest>({
 const detail = reactive<roleDetailType>({
   id: 0,
   created_at: "",
-  icon: "",
+  image: "",
   name: "",
   abstract: "",
   tags: [],
@@ -210,7 +210,7 @@ function chatSend() {
     status: false,
     user_content: chatParams.content,
     user_avatar: store.userInfo.avatar,
-    bot_avatar: detail.icon,
+    bot_avatar: detail.image,
     bot_content: "",
   })
   chatData.list.push(chatItem)
@@ -317,7 +317,7 @@ async function chatRemove() {
     <div class="right">
       <div class="role_info">
         <div>
-          <img :src="detail.icon" alt="">
+          <img :src="detail.image" alt="">
           <div class="info">
             <div class="name">{{ detail.name }}</div>
             <div class="count">共{{ detail.chat_count }}条对话</div>

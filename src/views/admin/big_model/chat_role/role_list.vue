@@ -1,6 +1,6 @@
 <template>
   <div class="role_list_view">
-    <a-modal title="创建角色" width="45%" v-model:visible="visible" :on-before-ok="ok">
+    <a-modal title="创建角色" width="45%" v-model:visible="visible" :on-before-ok="ok" :mask-closable="false">
       <div class="role_add_modal">
         <div class="left">
           <a-form ref="formRef" :model="form">
@@ -8,17 +8,18 @@
                          :validate-trigger="['blur']">
               <a-input v-model="form.name" placeholder="角色名称"></a-input>
             </a-form-item>
-            <a-form-item field="icon" label="角色图标" :rules="[{required:true,message:'请输入角色图标'}]"
+            <a-form-item field="image_id" label="角色图标" :rules="[{required:true,message:'请选择角色图标'}]"
                          :validate-trigger="['blur']">
-              <a-select v-model="form.icon"  placeholder="角色图标">
-                <a-option v-for="item in iconOptions" :value="item.value" :key="item.value">
-                  <div class="banner_image_div" style="display: flex; align-items: center">
-                    <img height="30" width="30" style="border-radius: 5px; margin-right: 10px" :src="item.value as string" alt=""> {{ item.label }}
+              <a-select v-model="form.image_id" placeholder="角色图标" :style="{ width: '280px' }">
+                <a-option v-for="item in imageIdList" :value="item.id" :key="item.id">
+                  <div style="display: flex; align-items: center; width: 230px">
+                    <img height="30" width="30" style="border-radius: 5px; margin-right: 8px; flex-shrink: 0" :src="item.path" alt="">
+                    <span style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ item.name }}</span>
                   </div>
                 </a-option>
               </a-select>
-              <a-image width="30px" height="30px" v-if="form.icon !== ''" style="border-radius: 5px; margin-left: 5px"
-                       :src="form.icon"></a-image>
+              <a-image width="30px" height="30px" v-if="form.image_id" style="border-radius: 5px; margin-left: 5px"
+                       :src="getImagePath(form.image_id)"></a-image>
             </a-form-item>
             <a-form-item  label="消耗积分">
               <a-input-number v-model="form.scope" placeholder="消耗积分"></a-input-number>
@@ -51,7 +52,7 @@
           </a-form>
         </div>
         <div class="right">
-          <big_model_role_preview v-if="form.name !== '' && form.icon !== '' && form.prologue !== ''"
+          <big_model_role_preview v-if="form.name !== '' && form.image !== '' && form.prologue !== ''"
                                   :data="form"></big_model_role_preview>
         </div>
       </div>
@@ -74,8 +75,8 @@
       <template #auto_reply="{record}:{record: bigModelRoleType}">
         <a-switch :model-value="record.auto_reply"></a-switch>
       </template>
-      <template #icon="{record}:{record: bigModelRoleType}">
-        <a-image width="40px" height="40px" :src="record.icon"></a-image>
+      <template #image="{record}:{record: bigModelRoleType}">
+        <a-image width="40px" height="40px" :src="record.image"></a-image>
       </template>
       <template #tags="{record}:{record: bigModelRoleType}">
         <div class="col_tag">
@@ -106,24 +107,16 @@ import type {bigModelRoleType} from "@/api/big_model_api";
 import {bigModelRoleTagOptionsApi} from "@/api/big_model_api";
 import type {baseResponse, optionsResponse} from "@/api";
 import Big_model_role_preview from "@/components/admin/big_model_role_preview.vue";
-import {bigModelRoleIconOptionsApi} from "@/api/big_model_api";
-import type {optionType} from "@/types";
+import {imageIdListApi} from "@/api/image_api";
 
-const iconOptions = ref<optionType[]>([])
-
-async function getIcons() {
-  let res = await bigModelRoleIconOptionsApi()
-  iconOptions.value = res.data
-}
-
-getIcons()
 
 const form = reactive<bigModelRoleType>({
   id: 0,
   created_at: "",
   name: "",
   enable: false,
-  icon: "",
+  image: "",
+  image_id: null as unknown as number,
   abstract: "",
   tags: [],
   scope: 2,
@@ -137,7 +130,8 @@ const emptyForm = {
   id: 0,
   name: "",
   enable: false,
-  icon: "",
+  image: "",
+  image_id: null as unknown as number,
   abstract: "",
   tags: [],
   scope: 2,
@@ -151,7 +145,7 @@ const blogTable = ref()
 const columns = [
   {title: '角色名称', dataIndex: 'name'},
   {title: '是否启用', slotName: 'enable'},
-  {title: '角色图标', slotName: 'icon'},
+  {title: '角色图标', slotName: 'image'},
   {title: '角色简介', slotName: 'abstract'},
   {title: '角色标签', slotName: 'tags'},
   {title: '消耗积分', dataIndex: 'scope'},
@@ -164,12 +158,19 @@ const columns = [
 
 const visible = ref(false)
 
+// 根据图片ID获取图片路径
+function getImagePath(imageId: number) {
+  const image = imageIdList.value.find(item => item.id === imageId)
+  return image ? image.path : ''
+}
+
 function edit(record: bigModelRoleType) {
   formRef.value.clearValidate(Object.keys(form))
   form.id = record.id
   form.name = record.name
   form.enable = record.enable
-  form.icon = record.icon
+  form.image = record.image
+  form.image_id = record.image_id
   form.abstract = record.abstract
   form.scope = record.scope
   form.prologue = record.prologue
@@ -186,6 +187,11 @@ function edit(record: bigModelRoleType) {
 function add() {
   formRef.value.clearValidate(Object.keys(form))
   Object.assign(form, emptyForm)
+  // 在新增时默认选择第一张图片
+  if (imageIdList.value.length > 0) {
+    form.image_id = imageIdList.value[0].id
+    form.image = imageIdList.value[0].path
+  }
   visible.value = true
 }
 
@@ -199,20 +205,50 @@ async function getTagOptions() {
 getTagOptions()
 const formRef = ref()
 
+const imageIdList = ref<any[]>([])
+
+// 获取图片列表
+async function getImageList() {
+  const res = await imageIdListApi()
+  if (res.error) return
+  imageIdList.value = res.data
+  // 默认选择第一张图片
+  if (imageIdList.value.length > 0) {
+    form.image_id = imageIdList.value[0].id
+    form.image = imageIdList.value[0].path
+  }
+}
+
+// 在组件挂载时获取图片列表
+getImageList()
+
 async function ok() {
   let val = await formRef.value.validate()
   if (val) return false
-  let res: baseResponse<string>
-  if (form.id === 0) {
-    // 添加
-    res = await bigModelRoleCreateApi(form)
-    Message.success("创建成功")
+  
+  // 设置图片路径
+  if (form.image_id) {
+    form.image = getImagePath(form.image_id)
   } else {
-    res = await bigModelRoleUpdateApi(form)
-    Message.success("更新成功")
+    form.image = ''
   }
-  visible.value = false
-  blogTable.value.getList()
+  
+  try {
+    let res: baseResponse<string>
+    if (form.id === 0) {
+      // 添加
+      res = await bigModelRoleCreateApi(form)
+      Message.success("创建成功")
+    } else {
+      res = await bigModelRoleUpdateApi(form)
+      Message.success("更新成功")
+    }
+    visible.value = false
+    blogTable.value.getList()
+    return true
+  } catch (error) {
+    return false
+  }
 }
 
 </script>
@@ -248,5 +284,21 @@ async function ok() {
     width: 50%;
     padding-left: 20px;
   }
+}
+
+.image_option_div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+  img {
+    border-radius: 5px;
+    object-fit: cover;
+  }
+}
+
+.image-select-wrapper {
+  display: flex;
+  align-items: center;
 }
 </style>

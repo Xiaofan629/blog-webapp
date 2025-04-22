@@ -85,7 +85,7 @@ function checkTag(record: squareType) {
     </div>
     <div class="role_list">
       <div class="item" @click="checkRole(item)" v-for="item in useRoleList">
-        <img :src="item.icon" alt="">
+        <img :src="item.image" alt="">
         <a-typography-text class="title" :ellipsis="{rows: 1, css: true}">{{ item.name }}</a-typography-text>
         <a-typography-text class="abs" :ellipsis="{rows: 2, css: true}">{{ item.abstract }}</a-typography-text>
       </div>
