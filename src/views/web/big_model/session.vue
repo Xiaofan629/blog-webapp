@@ -280,9 +280,8 @@ async function chatRemove() {
       </div>
       <div class="chat_list">
         <a-checkbox-group v-model="useIDList">
-          <div :class="{ item: true, isCheck: isInList(item.id) }" v-for="item in chatData.list">
-            <div class="user_item">
-              <a-checkbox v-if="isManage" :value="item.id"></a-checkbox>
+          <div :class="{ item: true, isCheck: isInList(item.id) }" v-for="(item, index) in chatData.list">
+            <div class="user_item" v-if="!(index === 0 && !item.user_content)">
               <div class="avatar">
                 <img :src="item.user_avatar" alt="">
               </div>
@@ -292,6 +291,7 @@ async function chatRemove() {
               </div>
             </div>
             <div class="bot_item">
+              <a-checkbox v-if="isManage" :value="item.id"></a-checkbox>
               <div class="avatar">
                 <img :src="item.bot_avatar" alt="">
               </div>

@@ -151,14 +151,6 @@ const router = createRouter({
                             component: () => import('../views/admin/article/article_list.vue'),
                         },
                         {
-                            path: "image_list",
-                            name: "image_list",
-                            meta: {
-                                title: "图片列表"
-                            },
-                            component: () => import('../views/admin/article/image_list.vue'),
-                        },
-                        {
                             path: "comment_list",
                             name: "comment_list",
                             meta: {
@@ -305,6 +297,14 @@ const router = createRouter({
                         isTourist: false,
                     },
                     children: [
+                        {
+                            path: "image_list",
+                            name: "image_list",
+                            meta: {
+                                title: "图片列表"
+                            },
+                            component: () => import('../views/admin/article/image_list.vue'),
+                        },
                         {
                             path: "menu_list",
                             name: "menu_list",

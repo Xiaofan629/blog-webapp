@@ -91,16 +91,46 @@ defineExpose({
 
   .add_comment {
     position: relative;
+    min-height: 200px;
+
+    .arco-textarea-wrapper {
+      height: 100%;
+      min-height: 200px;
+    }
 
     button {
       position: absolute;
       right: 10px;
-      bottom: 15px;
+      bottom: 12px;
+      z-index: 1;
     }
   }
 
   .blog_comment_list {
     margin-top: 10px;
+  }
+}
+
+.blog_comment_view {
+  .comment_list {
+    .item {
+      .comment_content {
+        .comment_input {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-top: 10px;
+          
+          .arco-textarea-wrapper {
+            margin-bottom: 0;
+          }
+          
+          .arco-btn {
+            align-self: flex-end;
+          }
+        }
+      }
+    }
   }
 }
 </style>

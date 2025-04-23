@@ -27,7 +27,7 @@ watch(() => store.isLogin, () => {
         <div class="role_list">
           <div :class="{item: true, active: Number(route.query.role_id) === item.id}" @click="checkRole(item)"
                v-for="item in store.userRoleHistoryList">
-            <img class="avatar" :src="item.icon" alt="">
+            <img class="avatar" :src="item.image" alt="">
             <div class="content">
               <a-typography-text class="name" :ellipsis="{rows: 1, css: true}">{{ item.name }}</a-typography-text>
               <a-typography-text class="abs" :ellipsis="{rows: 2, css: true}">{{ item.abstract }}</a-typography-text>

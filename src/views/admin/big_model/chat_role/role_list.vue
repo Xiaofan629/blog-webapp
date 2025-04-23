@@ -17,6 +17,21 @@
                     <span style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ item.name }}</span>
                   </div>
                 </a-option>
+                <template #footer>
+                  <div class="upload_footer">
+                    <a-upload
+                        action="/api/image"
+                        name="image"
+                        :headers="{token: store.userInfo.token}"
+                        :data="image_data"
+                        :show-file-list="false"
+                        @success="imageUploadSuccessEvent"
+                        @error="imageUploadErrorEvent"
+                    >
+                      <a-button type="outline" long>上传图片</a-button>
+                    </a-upload>
+                  </div>
+                </template>
               </a-select>
               <a-image width="30px" height="30px" v-if="form.image_id" style="border-radius: 5px; margin-left: 5px"
                        :src="getImagePath(form.image_id)"></a-image>
@@ -108,7 +123,9 @@ import {bigModelRoleTagOptionsApi} from "@/api/big_model_api";
 import type {baseResponse, optionsResponse} from "@/api";
 import Big_model_role_preview from "@/components/admin/big_model_role_preview.vue";
 import {imageIdListApi} from "@/api/image_api";
+import {useStore} from "@/stores";
 
+const store = useStore()
 
 const form = reactive<bigModelRoleType>({
   id: 0,
@@ -165,7 +182,9 @@ function getImagePath(imageId: number) {
 }
 
 function edit(record: bigModelRoleType) {
-  formRef.value.clearValidate(Object.keys(form))
+  if (formRef.value) {
+    formRef.value.clearValidate(Object.keys(form))
+  }
   form.id = record.id
   form.name = record.name
   form.enable = record.enable
@@ -221,6 +240,25 @@ async function getImageList() {
 
 // 在组件挂载时获取图片列表
 getImageList()
+
+const image_data = reactive({
+  type: "role",
+  save_to_db: true
+})
+
+async function imageUploadSuccessEvent(file: any) {
+  Message.success("上传成功")
+  await getImageList()
+  const newImage = imageIdList.value.find(item => item.name === file.name)
+  if (newImage) {
+    form.image_id = newImage.id
+    form.image = newImage.path
+  }
+}
+
+function imageUploadErrorEvent() {
+  Message.error("上传失败")
+}
 
 async function ok() {
   let val = await formRef.value.validate()
@@ -300,5 +338,10 @@ async function ok() {
 .image-select-wrapper {
   display: flex;
   align-items: center;
+}
+
+.upload_footer {
+  padding: 10px;
+  border-top: 1px solid var(--color-border);
 }
 </style>

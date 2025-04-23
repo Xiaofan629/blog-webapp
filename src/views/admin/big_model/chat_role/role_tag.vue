@@ -11,6 +11,10 @@
           <a-input v-model="form.color" placeholder="标签颜色"></a-input>
           <input style="margin-left: 10px" type="color" v-model="form.color">
         </a-form-item>
+        <a-form-item field="sort" label="序号" :rules="[{required:true,message:'请输入序号'}]"
+                     :validate-trigger="['blur']">
+          <a-input-number v-model="form.sort" placeholder="序号"></a-input-number>
+        </a-form-item>
       </a-form>
     </a-modal>
     <blog_table
@@ -42,14 +46,16 @@ const form = reactive<bigModelRoleTagType>({
   id: 0,
   title: "",
   color: "",
-  roleCount: 0,
+  role_count: 0,
+  sort: 0,
 })
 
 const defaultForm = {
   id: 0,
   title: "",
   color: "",
-  roleCount: 0,
+  role_count: 0,
+  sort: 0,
 }
 
 const blogTable = ref()
@@ -61,7 +67,8 @@ const columns = [
       return h(Tag, {color: record.color}, {default: () => record.title})
     }
   },
-  {title: '角色数量', dataIndex: 'roleCount'},
+  {title: '角色数量', dataIndex: 'role_count'},
+  {title: '序号', dataIndex: 'sort'},
   {title: '添加时间', slotName: 'created_at'},
   {title: '操作', slotName: 'action'},
 ]

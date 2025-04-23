@@ -31,6 +31,21 @@
               <img :src="coverSrc(data.value).value" style="height: 30px; border-radius: 5px"/>
               <span style="margin-left: 10px">{{ data.label }}</span>
             </template>
+            <template #footer>
+              <div class="upload_footer">
+                <a-upload
+                    action="/api/image"
+                    name="image"
+                    :headers="{token: store.userInfo.token}"
+                    :data="image_data"
+                    :show-file-list="false"
+                    @success="imageUploadSuccessEvent"
+                    @error="imageUploadErrorEvent"
+                >
+                  <a-button type="outline" long>上传图片</a-button>
+                </a-upload>
+              </div>
+            </template>
           </a-select>
           <a-button type="outline" style="margin-left: 10px" @click="randomCover">随机</a-button>
         </a-form-item>
@@ -68,8 +83,13 @@ import {Message} from "@arco-design/web-vue";
 import Blog_article_item from "@/components/common/blog_article_item.vue";
 import {Random} from "mockjs";
 import {computed} from "vue";
+import {useStore} from "@/stores";
 
-const isLaptops1 = isLaptops
+const store = useStore()
+const image_data = reactive({
+  type: "article",
+  save_to_db: true
+})
 
 const categoryOptions = ref<optionType[]>([])
 const tagOptions = ref<optionType[]>([])
@@ -186,6 +206,19 @@ async function sendArticle() {
   }
 }
 
+async function imageUploadSuccessEvent(file: any) {
+  Message.success("上传成功")
+  await getList()
+  const newImage = imageIdList.value.find(item => item.name === file.name)
+  if (newImage) {
+    form.image_id = newImage.id
+    form.image_url = newImage.path
+  }
+}
+
+function imageUploadErrorEvent() {
+  Message.error("上传失败")
+}
 
 </script>
 <style lang="scss">
@@ -206,5 +239,10 @@ async function sendArticle() {
 
 .blog_article_modal_body .arco-modal-body {
   overflow-x: hidden;
+}
+
+.upload_footer {
+  padding: 10px;
+  border-top: 1px solid var(--color-border);
 }
 </style>

@@ -75,7 +75,6 @@ let menuList: MenuType[] = [
   {
     title: "文章管理", icon: IconBook, name: "article_mgr", child: [
       {title: "文章列表", icon: IconBook, name: "article_list"},
-      {title: "图片列表", icon: IconImage, name: "image_list"},
       {title: "评论列表", icon: getFontComponent("fa fa-comments"), name: "comment_list"},
     ]
   },
@@ -99,6 +98,7 @@ let menuList: MenuType[] = [
   },
   {
     title: "系统管理", icon: IconSettings, name: "system", child: [
+      {title: "图片列表", icon: IconImage, name: "image_list"},
       {title: "菜单列表", icon: IconMenu, name: "menu_list"},
       {title: "用户反馈", icon: IconMenu, name: "feedback_list"},
       {title: "广告列表", icon: IconShareAlt, name: "promotion_list"},

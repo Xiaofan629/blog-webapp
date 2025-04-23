@@ -85,7 +85,8 @@ export interface bigModelRoleTagType {
     created_at?: string
     title: string
     color: string // 颜色  没什么实际用途
-    roleCount: number // 标签下的角色个数
+    role_count: number // 标签下的角色个数
+    sort: number // 序号
 }
 
 

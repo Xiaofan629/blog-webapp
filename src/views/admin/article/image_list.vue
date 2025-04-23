@@ -19,7 +19,7 @@
         :url="imageListApi"
         :columns="columns"
         default-delete
-        add-label="上传图片"
+        add-label="图片上传"
         no-confirm
         no-edit
         ref="blogTable"
