@@ -31,7 +31,7 @@
       <Textarea placeholder="请输入聊天内容" @keydown.enter.ctrl="messagePublish"
                 v-model="messagePublishData.content" auto-size
                 style="height: 100%"></Textarea>
-      <Button type="primary" @click="messagePublish">回复</Button>
+      <Button type="primary" @click="messagePublish" class="publish_btn">回复</Button>
     </div>
   </div>
 </template>
@@ -294,10 +294,11 @@ async function removeChatGroup() {
     position: relative;
     height: 200px;
 
-    button {
+    .publish_btn {
       position: absolute;
       right: 30px;
       bottom: 20px;
+      z-index: 1;
     }
   }
 }

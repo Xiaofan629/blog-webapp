@@ -3,7 +3,7 @@ import { IconMessage, IconEdit, IconDelete, IconSend } from "@arco-design/web-vu
 import { bigModelChatDeleteApi, bigModelChatListApi, roleSessionListApi } from "@/api/big_model_api";
 import type { bigModelchatListType } from "@/api/big_model_api";
 import { useRoute } from "vue-router";
-import { reactive, ref, watch } from "vue";
+import { reactive, ref, watch, nextTick } from "vue";
 import type { roleSessionType } from "@/api/big_model_api";
 import type { listDataType } from "@/api";
 import { sessionNameUpdateApi } from "@/api/big_model_api";
@@ -145,6 +145,16 @@ async function getData() {
 
 const isManage = ref<boolean>(false)
 
+// 滚动到底部
+function scrollToBottom() {
+  nextTick(() => {
+    const chatList = document.querySelector('.chat_list')
+    if (chatList) {
+      chatList.scrollTop = chatList.scrollHeight
+    }
+  })
+}
+
 // 监听会话变化
 watch(() => route.query.session_id, () => {
   if (isNaN(Number(route.query.session_id))) {
@@ -153,6 +163,10 @@ watch(() => route.query.session_id, () => {
   getData()
 }, { immediate: true })
 
+// 监听数据变化
+watch(() => chatData.list, () => {
+  scrollToBottom()
+}, { deep: true })
 
 // 创建会话
 async function createSession() {
@@ -219,21 +233,22 @@ function chatSend() {
   eventSource.onopen = function () {
     chatParams.content = ""
     chatItem.status = true
+    scrollToBottom()
   }
   eventSource.onmessage = function (ev: MessageEvent) {
     const data: baseResponse<string> = JSON.parse(ev.data)
     if (data.is_success === false) {
-      // Message.error(data.msg)
       chatItem.bot_content = data.error.msg
       return
     }
 
     chatItem.bot_content += data.data
+    scrollToBottom()
   }
 
   eventSource.onerror = function (ev: Event) {
     eventSource.close()
-    // 控制页面滚动到最底部
+    scrollToBottom()
   }
 }
 
@@ -308,9 +323,9 @@ async function chatRemove() {
       </div>
       <div class="chat_menu">
         <div class="ipt">
-          <IconSend @click="chatSend"></IconSend>
           <a-textarea @keydown.enter.prevent="userChat" v-model="chatParams.content"
-            placeholder="来说点什么吧...(Shift + Enter = 换行)" :auto-size="{ minRows: 1, maxRows: 5 }"></a-textarea>
+            placeholder="来说点什么吧...(Shift + Enter = 换行)" :auto-size="{minRows: 1, maxRows: 5}"></a-textarea>
+          <IconSend @click="chatSend"></IconSend>
         </div>
       </div>
     </div>

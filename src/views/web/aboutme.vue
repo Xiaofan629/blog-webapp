@@ -3,7 +3,7 @@
         <Blog_nav no-scroll></Blog_nav>
         <main>
             <div class="container">
-                <h1 id="关于我">关于我</h1>
+                <h1 id="关于我" class="main-title">关于我</h1>
                 <h1 id="博主介绍">博主介绍</h1>
                 <h2 id="个人简介">个人简介</h2>
                 <p>孙小凡，男，汉族，2001年6月出生，沈阳航空航天大学计算机学院2019级本科生。</p>
@@ -42,22 +42,22 @@
                 <p>2020年10月获得辽宁省计算机博弈（二打一）竞赛冠军。</p>
                 <p>2021年5月获得2021年辽宁省团体程序设计天梯赛金奖</p>
                 <p>2020年10月获得首届辽宁省大学生程序设计竞赛银奖。</p>
-                <p>2021年1月获得2020年第一届辽宁省普通高等学校本科大学生“中软国际——卓越杯”AI挑战赛二等奖。</p>
+                <p>2021年1月获得2020年第一届辽宁省普通高等学校本科大学生"中软国际——卓越杯"AI挑战赛二等奖。</p>
                 <p>2021年10月获得辽宁省创新方法大赛二等奖</p>
                 <p>2020年12月获得辽宁省团体程序设计天梯赛铜奖。</p>
                 <p>2020年10月获得辽宁省计算机博弈（麻将）竞赛三等奖。</p>
-                <p>2021年4月获得全国大学生“互联网+”创新大赛第八届“发现杯”全国大学生互联网软件设计大奖赛区域赛（华北赛区）（互联网应用开发与设计）三等奖。</p>
-                <p>2021年4月获得全国大学生“互联网+”创新大赛第八届“发现杯”全国大学生互联网软件设计大奖赛辽宁省级选拔赛决赛（互联网应用开发与设计）三等奖。</p>
-                <p>2021年5月获得辽宁省”足篮排三大球+“大学生创新创业大赛三等奖。</p>
-                <p>2020年10月获得“红旗杯”第十四届东北地区大学生程序设计竞赛优胜奖。</p>
+                <p>2021年4月获得全国大学生"互联网+"创新大赛第八届"发现杯"全国大学生互联网软件设计大奖赛区域赛（华北赛区）（互联网应用开发与设计）三等奖。</p>
+                <p>2021年4月获得全国大学生"互联网+"创新大赛第八届"发现杯"全国大学生互联网软件设计大奖赛辽宁省级选拔赛决赛（互联网应用开发与设计）三等奖。</p>
+                <p>2021年5月获得辽宁省"足篮排三大球+"大学生创新创业大赛三等奖。</p>
+                <p>2020年10月获得"红旗杯"第十四届东北地区大学生程序设计竞赛优胜奖。</p>
                 <p>2020年6月获得2019-2020学年度沈阳航空航天大学综合一等奖。</p>
                 <p>2020年11月获得2019-2020学年度沈阳航空航天大学综合一等奖。</p>
                 <p>2021年4月获得2020-2021学年度沈阳航空航天大学综合三等奖。</p>
                 <p>2021年9月获得2020-2021学年度沈阳航空航天大学综合三等奖。</p>
                 <p>2021年5月获得2021年互联网加校级选拔赛校级一等奖3项。</p>
-                <p>2021年3月获得沈阳航空航天大学“挑战杯”课外学术科技作品竞赛一等奖。</p>
-                <p>2020年11月获得辽宁省“中软国际–卓越杯”AI挑战赛校内选拔赛一等奖。</p>
-                <p>2021年5月获得辽宁省”足篮排三大球+“大学生创新创业大赛校级选拔赛一等奖。</p>
+                <p>2021年3月获得沈阳航空航天大学"挑战杯"课外学术科技作品竞赛一等奖。</p>
+                <p>2020年11月获得辽宁省"中软国际–卓越杯"AI挑战赛校内选拔赛一等奖。</p>
+                <p>2021年5月获得辽宁省"足篮排三大球+"大学生创新创业大赛校级选拔赛一等奖。</p>
                 <p>2020年12月获得沈阳航空航天大学算法与程序设计大赛银奖。</p>
                 <p>2020年9月获得沈阳航空航天大学计算机博弈校赛二等奖。</p>
                 <p>2020年9月获得东三省数学建模竞赛校级三等奖。</p>
@@ -65,15 +65,26 @@
                 <h3 id="荣誉证书">荣誉证书</h3>
                 <a-carousel animation-name="card" show-arrow="always" arrow-class="arrow" indicator-position="outer" :style="{
                     width: '100%',
-                    height: '500px',
-                }">
-                    <a-carousel-item v-for="image in images"
-                        :style="{ width: '60%', display: 'flex', alignItems: 'center', justifyContent: 'center' }">
-                        <img :src="image.src" :style="{
-                            width: '100%', maxHeight: '100%'
-                        }" />
+                    height: '600px',
+                }" v-model:current="currentIndex">
+                    <a-carousel-item v-for="(image, index) in images" :key="index"
+                        :style="{ width: '80%', display: 'flex', alignItems: 'center', justifyContent: 'center' }">
+                        <img :src="image.src" :style="getImageStyle(image.src)" @load="handleImageLoad($event, image.src)" />
                     </a-carousel-item>
                 </a-carousel>
+                
+                <!-- 缩略图轮播 -->
+                <div class="thumbnail-carousel">
+                    <div class="thumbnail-container">
+                        <div v-for="(image, index) in images" 
+                             :key="index" 
+                             class="thumbnail-item"
+                             :class="{ active: getActiveIndex(index) }"
+                             @click="handleThumbnailClick(index)">
+                            <img :src="image.src" />
+                        </div>
+                    </div>
+                </div>
                 <div style="padding-bottom: 40px;"></div>
             </div>
         </main>
@@ -95,6 +106,8 @@ export default {
     },
     data() {
         return {
+            currentIndex: 1,
+            imageWidths: {},
             images:
                 [
                     { "src": "https://xiaofan-blog-image.oss-cn-beijing.aliyuncs.com/2020%E5%B9%B412%E6%9C%88-2020%E5%B9%B4%E5%BA%A6%E6%B2%88%E9%98%B3%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E5%A4%A7%E5%AD%A6%E5%9B%BD%E5%AE%B6%E5%A5%96%E5%AD%A6%E9%87%91_1642149561599.jpg" },
@@ -131,6 +144,37 @@ export default {
         }
     },
     methods: {
+        handleImageLoad(event, src) {
+            const img = event.target;
+            this.imageWidths[src] = img.naturalWidth;
+        },
+        getImageStyle(src) {
+            const minWidth = 400; // 最小宽度阈值
+            const imageWidth = this.imageWidths[src] || 0;
+            const shouldEnlarge = imageWidth < minWidth;
+            
+            return {
+                width: shouldEnlarge ? '100%' : 'auto',
+                height: '100%',
+                maxWidth: '100%',
+                objectFit: 'contain',
+                transform: shouldEnlarge ? `scale(${minWidth / imageWidth})` : 'none'
+            }
+        },
+        handleThumbnailClick(index) {
+            // 因为存在"差一个"的问题，我们选择的缩略图索引和需要展示的轮播图索引有偏差
+            // 所以这里手动调整索引值
+            const targetIndex = index === this.images.length - 1 ? 0 : index + 1;
+            this.currentIndex = targetIndex;
+        },
+        getActiveIndex(index) {
+            // 当前显示的轮播图索引如果是index+1，则该缩略图应该激活
+            // 特殊情况：如果当前显示的是第一张图片，则最后一个缩略图应该激活
+            if (this.currentIndex === 0 && index === this.images.length - 1) {
+                return true;
+            }
+            return this.currentIndex === index + 1;
+        }
     }
 }
 
@@ -139,22 +183,326 @@ export default {
 <style scoped>
 .aboutme_view {
     background-color: var(--bg);
-    height: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 
     main {
-        padding-top: 100px;
+        flex: 1;
+        padding: 120px 20px 40px;
         display: flex;
         justify-content: center;
 
         .container {
             width: var(--container_width);
+            max-width: 1200px;
             background-color: var(--color-bg-1);
-            border-radius: 5px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
 
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+            }
 
+            .main-title {
+                text-align: center;
+                font-size: 40px;
+                font-weight: 700;
+                color: #2c3e50;
+                margin: 0 0 40px;
+                padding-bottom: 20px;
+                text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+                letter-spacing: 2px;
+                position: relative;
+                padding-left: 0;
+            }
+
+            .main-title::before {
+                display: none;
+            }
+
+            .main-title::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                bottom: 0;
+                width: 100px;
+                height: 3px;
+                transform: translateX(-50%);
+                border-radius: 3px;
+            }
+
+            h1 {
+                font-size: 32px;
+                font-weight: 600;
+                color: #2c3e50;
+                margin: 40px 0 20px;
+                position: relative;
+                padding-left: 20px;
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    width: 4px;
+                    height: 24px;
+                    background: linear-gradient(to bottom, #4a90e2, #5cb3ff);                    border-radius: 2px;
+                }
+
+                &:first-child {
+                    margin-top: 0;
+                }
+            }
+
+            h2 {
+                font-size: 24px;
+                font-weight: 500;
+          
+      color: #34495e;
+                margin: 30px 0 15px;
+                padding-left: 15px;
+                position: relative;
+                border-left: 3px solid #4a90e2;
+                padding-bottom: 5px;
+
+                &::after {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    bottom: 0;
+                    width: 100px;
+                    height: 2px;
+                    background: linear-gradient(90deg, #4a90e2, transparent);
+                }
+            }
+
+            h3 {
+                font-size: 20px;
+                font-weight: 600;
+                color: #6c757d;
+                margin: 25px 0 15px;
+                padding-left: 10px;
+                position: relative;
+                border-bottom: 1px solid #e0e6ed;
+                padding-bottom: 5px;
+            }
+
+            p {
+                font-size: 16px;
+                line-height: 1.8;
+                color: #34495e;
+                margin-bottom: 15px;
+                padding-left: 15px;
+                position: relative;
+
+                &::before {
+                    content: '•';
+                    position: absolute;
+                    left: 0;
+                    color: #4a90e2;
+                }
+            }
+
+            figure {
+                margin: 30px 0;
+                text-align: center;
+                position: relative;
+                padding: 20px;
+                background-color: #f8f9fa;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+
+                &:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+                }
+
+                img {
+                    max-width: 100%;
+                    height: auto;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                    border: 1px solid #e0e6ed;
+                }
+            }
+
+            .arco-carousel {
+                margin: 30px 0;
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+                position: relative;
+                background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: linear-gradient(45deg, rgba(255,255,255,0.1), transparent);
+                    pointer-events: none;
+                }
+
+                .arco-carousel-item {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    padding: 40px;
+                    position: relative;
+                    min-height: 500px;
+
+                    img {
+                        max-width: 100%;
+                        max-height: 100%;
+                        object-fit: contain;
+                        border-radius: 12px;
+                        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+                        border: 1px solid rgba(0, 0, 0, 0.1);
+                        transition: all 0.3s ease;
+                        cursor: pointer;
+
+                        &:hover {
+                            transform: scale(1.02);
+                            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+                        }
+                    }
+                }
+
+                .arrow {
+                    color: #ffffff;
+                    font-size: 24px;
+                    background: rgba(0, 0, 0, 0.3);
+                    border-radius: 50%;
+                    width: 48px;
+                    height: 48px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                    transition: all 0.3s ease;
+                    backdrop-filter: blur(4px);
+
+                    &:hover {
+                        transform: scale(1.1);
+                        background: rgba(74, 144, 226, 0.8);
+                        color: white;
+                    }
+                }
+
+                :deep(.arco-carousel-indicator) {
+                    padding: 20px 0;
+
+                    .arco-carousel-indicator-item {
+                        width: 8px;
+                        height: 8px;
+                        background-color: rgba(255, 255, 255, 0.5);
+                        border-radius: 4px;
+                        margin: 0 6px;
+                        transition: all 0.3s ease;
+
+                        &.arco-carousel-indicator-item-active {
+                            width: 24px;
+                            background-color: #4a90e2;
+                        }
+
+                        &:hover {
+                            background-color: rgba(74, 144, 226, 0.8);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .aboutme_view {
+        main {
+            padding: 100px 10px 20px;
+
+            .container {
+                padding: 20px;
+
+                h1 {
+                    font-size: 28px;
+                }
+
+                h2 {
+                    font-size: 22px;
+                }
+
+                h3 {
+                    font-size: 18px;
+                }
+
+                p {
+                    font-size: 14px;
+                }
+
+                figure {
+                    padding: 10px;
+                }
+            }
+        }
+    }
+}
+
+.thumbnail-carousel {
+    margin-top: 20px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+
+    .thumbnail-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 5px;
+        justify-content: center;
+        align-items: center;
+
+        .thumbnail-item {
+            width: 60px;
+            height: 60px;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            opacity: 0.6;
+            flex-shrink: 0;
+
+            &:hover {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+
+            &.active {
+                opacity: 1;
+                border-color: var(--color-primary);
+                transform: scale(1.1);
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
         }
     }
 }
