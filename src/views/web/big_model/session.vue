@@ -20,6 +20,8 @@ import { useStore } from "@/stores";
 import { sessionCreateApi } from "@/api/big_model_api";
 import type { chatSSEParams } from "@/api/big_model_api";
 import type { baseResponse } from "@/api";
+import { bigModelSettingsApi } from "@/api/big_model_api";
+import type { bigModelSettingsType } from "@/api/big_model_api";
 
 const store = useStore()
 const route = useRoute()
@@ -43,11 +45,27 @@ const detail = reactive<roleDetailType>({
   chat_count: 0,
 })
 
+const settings = reactive<bigModelSettingsType>({
+  name: "",
+  enable: true,
+  order: 0,
+  api_key: "",
+  api_secret: "",
+  title: "",
+  prompt: "",
+  slogan: "",
+  help: ""
+});
+
 async function getRoleDetail() {
   let res = await roleDetailApi(Number(route.query.role_id))
   Object.assign(detail, res.data)
 }
 
+async function getSettings() {
+  let res = await bigModelSettingsApi();
+  Object.assign(settings, res.data);
+}
 
 async function getSessionList() {
   const role_id = Number(route.query.role_id)
@@ -119,10 +137,9 @@ watch(() => route.query.role_id, () => {
   if (isNaN(Number(route.query.role_id))) {
     return
   }
-
-
   getRoleDetail() // 获取角色详情
   getSessionList() // 获取角色会话列表
+  getSettings() // 获取模型设置
 }, { immediate: true })
 
 
@@ -282,17 +299,19 @@ async function chatRemove() {
       </a-form>
     </a-modal>
     <div class="left">
-      <div class="head">{{ detail.name }}
-
-        <div class="manage">
-          <a-button v-if="isManage && useIDList.length" @click="chatRemove" style="margin-right: 5px" type="primary"
-            status="danger" size="mini">删除
-          </a-button>
-          <a-checkbox v-if="isManage" style="margin-right: 5px" @change="allIn">全选</a-checkbox>
-          <a-checkbox v-model="isManage">管理模式</a-checkbox>
-        </div>
-
+      <div class="head">
+        <span>{{ detail.name }}</span>
+        <span class="model-name">当前模型选择：{{ settings.name }}</span>
       </div>
+
+      <div class="manage">
+        <a-button v-if="isManage && useIDList.length" @click="chatRemove" style="margin-right: 5px" type="primary"
+          status="danger" size="mini">删除
+        </a-button>
+        <a-checkbox v-if="isManage" style="margin-right: 5px" @change="allIn">全选</a-checkbox>
+        <a-checkbox v-model="isManage">管理模式</a-checkbox>
+      </div>
+
       <div class="chat_list">
         <a-checkbox-group v-model="useIDList">
           <div :class="{ item: true, isCheck: isInList(item.id) }" v-for="(item, index) in chatData.list">
@@ -319,8 +338,8 @@ async function chatRemove() {
             </div>
           </div>
         </a-checkbox-group>
-
       </div>
+
       <div class="chat_menu">
         <div class="ipt">
           <a-textarea @keydown.enter.prevent="userChat" v-model="chatParams.content"
@@ -329,6 +348,7 @@ async function chatRemove() {
         </div>
       </div>
     </div>
+
     <div class="right">
       <div class="role_info">
         <div>
@@ -376,6 +396,14 @@ async function chatRemove() {
       color: var(--color-text-2);
       font-size: 16px;
       position: relative;
+
+      span {
+        margin-right: 20px;
+      }
+
+      .model-name {
+        color: var(--color-text-3);
+      }
 
       .manage {
         position: absolute;

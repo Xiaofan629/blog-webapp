@@ -469,12 +469,12 @@ export default {
     overflow: hidden;
 
     .thumbnail-container {
-        display: flex;
+            display: flex;
         flex-wrap: wrap;
         gap: 10px;
         padding: 5px;
         justify-content: center;
-        align-items: center;
+            align-items: center;
 
         .thumbnail-item {
             width: 60px;

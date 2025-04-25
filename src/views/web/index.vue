@@ -86,11 +86,16 @@ function search() {
 
       > .right {
         width: 380px;
+        @media screen and (max-width: 768px) {
+          display: none;
+        }
       }
 
       > .left {
         width: calc(100% - 400px);
-
+        @media screen and (max-width: 768px) {
+          width: 100%;
+        }
 
         .article_card {
           background: none;
@@ -108,6 +113,31 @@ function search() {
 
       .blog_card {
         margin-bottom: 20px;
+      }
+    }
+  }
+}
+
+// 添加移动端适配
+@media screen and (max-width: 768px) {
+  .index_view {
+    main {
+      margin-top: 10px;
+      
+      .container {
+        padding: 0 10px;
+        
+        .blog_card {
+          margin-bottom: 15px;
+          
+          .head {
+            padding: 10px 15px;
+          }
+          
+          .body {
+            padding: 15px;
+          }
+        }
       }
     }
   }

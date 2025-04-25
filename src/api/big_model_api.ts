@@ -31,6 +31,8 @@ export interface bigModelUsableType {
     label: string
     value: string
     disable: boolean // 是否不可以选择这个大模型
+    api_key: string
+    api_secret: string
 }
 
 // 获取大模型列表

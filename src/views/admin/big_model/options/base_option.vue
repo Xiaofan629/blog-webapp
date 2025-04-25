@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 import Blog_title from "@/components/common/blog_title.vue";
-import {reactive, ref} from "vue";
+import {reactive, ref, watch} from "vue";
 import type {bigModelSettingsType, bigModelUsableType} from "@/api/big_model_api";
 import {bigModelSettingsApi} from "@/api/big_model_api";
 import {MdPreview} from "md-editor-v3";
@@ -24,10 +24,21 @@ const form = reactive<bigModelSettingsType>({
 })
 
 const bigModelList = ref<bigModelUsableType[]>([])
+const modelCredentials = ref<{[key: string]: {api_key: string, api_secret: string}}>({})
 
 async function getBigModelList() {
   let res = await bigModelUsableApi()
   bigModelList.value = res.data
+  
+  // 创建模型凭证映射
+  res.data.forEach((model: bigModelUsableType) => {
+    if (model.value) {
+      modelCredentials.value[model.value] = {
+        api_key: model.api_key || '',
+        api_secret: model.api_secret || ''
+      }
+    }
+  })
 }
 
 getBigModelList()
@@ -37,15 +48,23 @@ async function getData() {
   Object.assign(form, res.data)
 }
 
+// 监听名称变化自动填充API凭证
+watch(() => form.name, (newName) => {
+  if (newName && modelCredentials.value[newName]) {
+    form.api_key = modelCredentials.value[newName].api_key
+    form.api_secret = modelCredentials.value[newName].api_secret
+  }
+})
 
 async function update() {
   let res = await bigModelSettingsUpdateApi(form)
   Message.success("更新成功")
-  getData()
+  // 更新成功后刷新数据
+  await getBigModelList() // 重新获取大模型列表和凭证
+  await getData() // 获取当前设置
 }
 
 getData()
-
 
 </script>
 

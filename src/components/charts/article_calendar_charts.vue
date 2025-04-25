@@ -1,9 +1,9 @@
 <template>
-  <div id="article_calendar" style="height: 150px"></div>
+  <div id="article_calendar" style="height: 150px; overflow-x: auto;"></div>
 </template>
 <script setup lang="ts">
 import * as echarts from 'echarts';
-import {onMounted, ref} from "vue";
+import {onMounted, ref, nextTick, onUnmounted} from "vue";
 import type {EChartsOption} from "echarts";
 import router from "@/router";
 import type { TopLevelFormatterParams} from "echarts/types/dist/shared";
@@ -16,6 +16,14 @@ interface Props {
 
 const props = defineProps<Props>()
 const selectData = ref<string>("")
+let myChart: echarts.ECharts | null = null;
+
+// 自适应函数
+const resizeChart = () => {
+  if (myChart) {
+    myChart.resize();
+  }
+}
 
 onMounted(() => {
   let color = "#000000"
@@ -37,8 +45,18 @@ onMounted(() => {
   }
 
   const chartDom = document.getElementById('article_calendar');
-  const myChart = echarts.init(chartDom, null, {locale: "zh"});
+  myChart = echarts.init(chartDom, null, {locale: "zh", renderer: 'canvas'});
   let option: EChartsOption;
+  
+  // 计算响应式单元格大小
+  const calculateCellSize = () => {
+    const containerWidth = chartDom?.clientWidth || 800;
+    const daysInView = 7 * 17; // 大约显示17周
+    const availableWidth = containerWidth - 40; // 减去边距
+    let cellSize = Math.max(Math.floor(availableWidth / daysInView), 8); // 最小尺寸8px
+    return [cellSize, cellSize];
+  };
+  
   option = {
     tooltip: {
       padding: 10,
@@ -70,10 +88,11 @@ onMounted(() => {
     },
     calendar: {
       top: 20,
-      right: "center",
+      right: 20,
       bottom: 30,
+      left: 20,
       range: props.dateList,  // 时间范围
-      cellSize: [13, 13],
+      cellSize: calculateCellSize(),
       splitLine: {show: !1},
       itemStyle: {color: "#196127", borderColor: borderColor, borderWidth: 2},
       yearLabel: {show: !1},
@@ -115,10 +134,20 @@ onMounted(() => {
     })
   })
 
-  window.addEventListener("resize", function () {
-    myChart.resize()
+  // 添加全局resize事件
+  window.addEventListener("resize", resizeChart)
+
+  nextTick(() => {
+    myChart?.resize();
   })
+
   option && myChart.setOption(option);
+})
+
+// 在组件卸载时移除事件监听
+onUnmounted(() => {
+  window.removeEventListener('resize', resizeChart);
+  myChart?.dispose();
 })
 
 </script>
