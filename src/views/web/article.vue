@@ -384,4 +384,23 @@ watch(() => route.params, () => {
     }
   }
 }
+
+// 移动端适配
+@media screen and (max-width: 768px) {
+  .article_view {
+    main {
+      .container {
+        flex-direction: column;
+        
+        aside {
+          display: none; // 在移动端隐藏侧边栏
+        }
+        
+        .article_container {
+          width: 100%; // 文章内容区域占满宽度
+        }
+      }
+    }
+  }
+}
 </style>

@@ -37,7 +37,7 @@
 import Blog_nav from "@/components/web/blog_nav.vue";
 import Blog_banner from "@/components/web/blog_banner.vue";
 import Blog_footer from "@/components/web/blog_footer.vue";
-import {reactive, ref} from "vue";
+import {reactive, ref, onMounted, onUnmounted} from "vue";
 import {computed} from "vue";
 import type {newsType} from "@/api/news_api";
 import {newsListApi} from "@/api/news_api";
@@ -48,6 +48,21 @@ interface newsAsideType {
   font: string
 }
 
+const isMobile = ref(false);
+
+// 检测设备类型
+const checkMobile = () => {
+  isMobile.value = window.innerWidth <= 768;
+};
+
+onMounted(() => {
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('resize', checkMobile);
+});
 
 const newsAside: newsAsideType[] = [
   {
@@ -265,6 +280,108 @@ getData()
         color: var(--color-text-2);
       }
 
+    }
+  }
+}
+
+// 移动端适配
+@media screen and (max-width: 768px) {
+  .news_view {
+    main {
+      .container {
+        width: 100% !important;
+        padding: 0 10px !important;
+        box-sizing: border-box !important;
+        
+        .news_detail {
+          width: 100% !important;
+          display: flex !important;
+          flex-direction: row !important;
+          overflow: hidden !important;
+          
+          aside {
+            min-width: 80px !important;
+            width: 80px !important;
+            flex-shrink: 0 !important;
+            padding: 5px 0 !important;
+            
+            .item {
+              height: 50px !important;
+              flex-direction: column !important;
+              font-size: 12px !important;
+              
+              img {
+                width: 22px !important;
+                height: 22px !important;
+              }
+              
+              span {
+                margin-left: 0 !important;
+                margin-top: 3px !important;
+                font-size: 10px !important;
+                width: 100% !important;
+                text-align: center !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+              }
+            }
+          }
+          
+          .content {
+            width: calc(100% - 80px) !important;
+            min-width: 0 !important;
+            
+            .head {
+              padding: 0 5px !important;
+              height: 50px !important;
+              
+              img {
+                width: 24px !important;
+                height: 24px !important;
+                flex-shrink: 0 !important;
+              }
+              
+              span {
+                font-size: 14px !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+              }
+            }
+            
+            .body {
+              padding: 5px !important;
+              
+              .item {
+                margin-bottom: 8px !important;
+                
+                .index {
+                  width: 16px !important;
+                  height: 16px !important;
+                  margin-right: 3px !important;
+                  flex-shrink: 0 !important;
+                  font-size: 11px !important;
+                }
+                
+                .title {
+                  width: calc(100% - 60px) !important;
+                  font-size: 13px !important;
+                  overflow: hidden !important;
+                  text-overflow: ellipsis !important;
+                  white-space: nowrap !important;
+                }
+                
+                .hot {
+                  font-size: 11px !important;
+                  max-width: 50px !important;
+                  text-align: right !important;
+                  flex-shrink: 0 !important;
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
