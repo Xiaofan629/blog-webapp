@@ -151,6 +151,13 @@ const updateLogList: updateLogType[] = [
     items: [
       "新增大模型模块，支持多种自定义大模型的对话",
     ]
+  },
+  {
+    title: "博客完善权限控制",
+    created_at: "2025-4-27",
+    items: [
+      "完善权限控制，对 api 以及 web 页面根据角色进行权限控制",
+    ]
   }
 ]
 

@@ -300,16 +300,19 @@ async function chatRemove() {
     </a-modal>
     <div class="left">
       <div class="head">
-        <span>{{ detail.name }}</span>
-        <span class="model-name">当前模型选择：{{ settings.name }}</span>
-      </div>
-
-      <div class="manage">
-        <a-button v-if="isManage && useIDList.length" @click="chatRemove" style="margin-right: 5px" type="primary"
-          status="danger" size="mini">删除
-        </a-button>
-        <a-checkbox v-if="isManage" style="margin-right: 5px" @change="allIn">全选</a-checkbox>
-        <a-checkbox v-model="isManage">管理模式</a-checkbox>
+        <div class="model-left">
+          <span class="model-name">当前模型选择：{{ settings.name }}</span>
+        </div>
+        <div class="title-group">
+          <span class="role-name">{{ detail.name }}</span>
+        </div>
+        <div class="head-buttons">
+          <a-button v-if="isManage && useIDList.length" @click="chatRemove" style="margin-right: 5px" type="primary"
+            status="danger" size="mini">删除
+          </a-button>
+          <a-checkbox v-if="isManage" style="margin-right: 5px" @change="allIn">全选</a-checkbox>
+          <a-checkbox v-model="isManage">管理模式</a-checkbox>
+        </div>
       </div>
 
       <div class="chat_list">
@@ -390,30 +393,52 @@ async function chatRemove() {
     position: relative;
 
     .head {
-      text-align: center;
-      padding: 20px 0;
+      padding: 15px;
       border-bottom: 1px solid var(--bg);
       color: var(--color-text-2);
-      font-size: 16px;
+      font-size: 18px;
       position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
 
-      span {
-        margin-right: 20px;
+      .model-left {
+        text-align: left;
+        padding-left: 15px;
+      }
+
+      .title-group {
+        text-align: center;
+        font-weight: bold;
+        font-size: 20px;
+      }
+
+      .role-name {
+        margin-right: 0;
       }
 
       .model-name {
         color: var(--color-text-3);
+        font-weight: normal;
+        font-size: 16px;
+        white-space: nowrap;
       }
 
-      .manage {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        right: 15px;
+      .head-buttons {
+        text-align: right;
+        padding-right: 15px;
         display: flex;
         align-items: center;
+        justify-content: flex-end;
+        gap: 5px;
       }
+    }
 
+    .manage {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid var(--bg);
     }
 
     .chat_list {
