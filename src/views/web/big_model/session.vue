@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { IconMessage, IconEdit, IconDelete, IconSend } from "@arco-design/web-vue/es/icon";
 import { bigModelChatDeleteApi, bigModelChatListApi, roleSessionListApi } from "@/api/big_model_api";
-import type { bigModelchatListType } from "@/api/big_model_api";
+import type { bigModelchatListType, bigModelChatSSEType } from "@/api/big_model_api";
 import { useRoute } from "vue-router";
 import { reactive, ref, watch, nextTick } from "vue";
 import type { roleSessionType } from "@/api/big_model_api";
@@ -168,21 +168,30 @@ function scrollToBottom() {
     const chatList = document.querySelector('.chat_list')
     if (chatList) {
       chatList.scrollTop = chatList.scrollHeight
+      // 添加一个小的延迟确保滚动生效
+      setTimeout(() => {
+        chatList.scrollTop = chatList.scrollHeight
+      }, 100)
     }
   })
 }
 
 // 监听会话变化
-watch(() => route.query.session_id, () => {
+watch(() => route.query.session_id, async () => {
   if (isNaN(Number(route.query.session_id))) {
     return
   }
-  getData()
+  await getData()
+  nextTick(() => {
+    scrollToBottom()
+  })
 }, { immediate: true })
 
 // 监听数据变化
 watch(() => chatData.list, () => {
-  scrollToBottom()
+  nextTick(() => {
+    scrollToBottom()
+  })
 }, { deep: true })
 
 // 创建会话
@@ -243,6 +252,7 @@ function chatSend() {
     user_avatar: store.userInfo.avatar,
     bot_avatar: detail.image,
     bot_content: "",
+    reasoning_content: "",
   })
   chatData.list.push(chatItem)
   chatParams.session_id = Number(route.query.session_id)
@@ -253,13 +263,14 @@ function chatSend() {
     scrollToBottom()
   }
   eventSource.onmessage = function (ev: MessageEvent) {
-    const data: baseResponse<string> = JSON.parse(ev.data)
+    const data: baseResponse<bigModelChatSSEType> = JSON.parse(ev.data)
     if (data.is_success === false) {
-      chatItem.bot_content = data.error.msg
+      chatItem.bot_content = "系统繁忙，请稍后再试"
       return
     }
 
-    chatItem.bot_content += data.data
+    chatItem.bot_content += data.data.bot_content
+    chatItem.reasoning_content += data.data.reasoning_content
     scrollToBottom()
   }
 
@@ -334,6 +345,10 @@ async function chatRemove() {
               </div>
               <div class="container">
                 <div class="date">{{ dateTimeFormat(item.created_at) }}</div>
+                <div v-if="item.reasoning_content && !item.bot_content" class="reasoning">
+                  <div class="reasoning-title">思考中...</div>
+                  <div class="reasoning-content">{{ item.reasoning_content }}</div>
+                </div>
                 <div class="content">
                   <MdPreview :model-value="item.bot_content" :theme="store.themeString"></MdPreview>
                 </div>
@@ -498,6 +513,26 @@ async function chatRemove() {
             border-radius: 5px;
             margin-top: 5px;
             width: fit-content;
+          }
+
+          .reasoning {
+            background-color: var(--color-fill-2);
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+
+            .reasoning-title {
+              font-size: 14px;
+              color: var(--color-text-3);
+              margin-bottom: 5px;
+            }
+
+            .reasoning-content {
+              font-size: 14px;
+              color: var(--color-text-2);
+              white-space: pre-wrap;
+            }
           }
         }
 

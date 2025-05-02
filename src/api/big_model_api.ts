@@ -169,8 +169,14 @@ export interface bigModelchatListType {
     user_content: string // 用户发的内容
     user_avatar: string // 用户头像
     bot_content: string // 机器人回复的内容
+    reasoning_content: string // 机器人思考的内容
     bot_avatar: string // 角色头像
     status: boolean // 是否回复
+}
+
+export interface bigModelChatSSEType {
+    bot_content: string // 机器人回复的内容
+    reasoning_content: string // 机器人思考的内容
 }
 
 // 对话列表
