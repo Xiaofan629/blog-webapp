@@ -1,6 +1,6 @@
 <template>
   <div class="blog_user_info_menu">
-    <a-dropdown @select="select" class="blog_dropdown">
+    <a-dropdown @select="select" class="blog_dropdown" trigger="hover">
       <div class="blog_user_info_menu_dropdown">
         <img :src="store.userInfo.avatar" alt="">
         <span class="blog_user_info_menu_dropdown_span">{{ store.userInfo.nick_name }}</span>

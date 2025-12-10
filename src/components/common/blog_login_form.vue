@@ -105,31 +105,108 @@ async function qqLogin() {
 
 <style lang="scss">
 .blog_login_form {
+  width: 100%;
+  
   .title {
-    font-size: 24px;
+    font-size: 32px;
     font-weight: 700;
     text-align: center;
-    margin-bottom: 10px;
+    margin-bottom: 40px;
     color: var(--active);
     font-family: kuaikan;
+    position: relative;
+    padding-bottom: 20px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--active), rgba(var(--arcoblue-6), 0.5));
+      border-radius: 2px;
+      box-shadow: 0 2px 8px rgba(var(--arcoblue-6), 0.3);
+    }
+  }
+
+  // 表单项样式优化
+  :deep(.arco-form-item) {
+    margin-bottom: 24px;
+    
+    .arco-input-wrapper {
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-color: rgba(255, 255, 255, 0.5);
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.95);
+        border-color: var(--active);
+        box-shadow: 0 0 0 2px rgba(var(--arcoblue-6), 0.1);
+      }
+      
+      &.arco-input-focus {
+        background: rgba(255, 255, 255, 1);
+        border-color: var(--active);
+        box-shadow: 0 0 0 3px rgba(var(--arcoblue-6), 0.15);
+      }
+    }
+    
+    .arco-input-prefix {
+      color: var(--active);
+      opacity: 0.7;
+    }
+    
+    .arco-input {
+      color: var(--color-text-1);
+    }
+  }
+
+  // 登录按钮样式
+  :deep(.arco-btn-primary) {
+    width: 100%;
+    height: 44px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, var(--active), rgba(var(--arcoblue-6), 0.8));
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(var(--arcoblue-6), 0.3);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(var(--arcoblue-6), 0.4);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
   }
 
   .other-login {
-
-    margin-top: 20px;
+    margin-top: 32px;
 
     .label {
       display: flex;
       align-items: center;
       color: var(--color-text-2);
       justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 16px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 
       &::before {
         display: inline-flex;
         width: 35%;
         height: 1px;
         content: "";
-        background-color: var(--color-text-4);
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
       }
 
       &::after {
@@ -137,29 +214,45 @@ async function qqLogin() {
         width: 35%;
         height: 1px;
         content: "";
-        background-color: var(--color-text-4);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.3), transparent);
       }
     }
 
     .icons {
       display: flex;
       justify-content: center;
-      margin-top: 10px;
+      gap: 16px;
 
       > a {
-        margin-right: 20px;
-
-        &:last-child {
-          margin-right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        
+        &:hover {
+          transform: translateY(-4px) scale(1.05);
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+          background: rgba(255, 255, 255, 0.8);
+          border-color: rgba(255, 255, 255, 0.5);
         }
       }
 
       img {
-        width: 40px;
-        height: 40px;
+        width: 28px;
+        height: 28px;
+        transition: transform 0.3s ease;
+      }
+      
+      > a:hover img {
+        transform: scale(1.1);
       }
     }
-
   }
 }
 </style>

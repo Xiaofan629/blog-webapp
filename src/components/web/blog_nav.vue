@@ -8,7 +8,9 @@
       
       <div class="left" :class="{ 'mobile': isMobile }">
         <a class="logo" href="/">
-          <div class="slogan">{{ store.siteInfo.slogan }}</div>
+          <div class="slogan">
+            <span v-for="(char, index) in store.siteInfo.slogan" :key="index" :class="{ 'no-char': char === 'の' }">{{ char }}</span>
+          </div>
           <div class="en_slogan">{{ store.siteInfo.slogan_en }}</div>
         </a>
         
@@ -306,10 +308,25 @@ getData()
           font-weight: 700;
           color: #555555;
           letter-spacing: 0.8px;
-          background: linear-gradient(to right, #555555, #777777);
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
+          
+          span {
+            background: linear-gradient(to right, #555555, #777777);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+          }
+          
+          .no-char {
+            display: inline-block;
+            transform-origin: center center;
+            -webkit-text-fill-color: #555555 !important;
+            background: none !important;
+            color: #555555;
+          }
+        }
+        
+        &:hover .slogan .no-char {
+          animation: rotateNoChar 1.5s linear infinite;
         }
 
         .en_slogan {
@@ -480,17 +497,23 @@ getData()
         a {
           display: inline-block;
           padding: 8px 20px;
-          background: linear-gradient(135deg, #666666, #555555);
-          color: white;
+          background: #f5f5f5;
+          color: #666666;
           border-radius: 20px;
           transition: all 0.3s ease;
           font-weight: 600;
-          font-size: 16px;
-          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.07);
+          font-size: 15px;
+          border: none;
           
           &:hover {
-            background: linear-gradient(135deg, #555555, #444444);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background: #eeeeee;
+            color: #333333;
+            transform: translateY(-1px);
+          }
+          
+          &:active {
+            transform: translateY(0);
+            background: #e0e0e0;
           }
         }
       }
@@ -547,6 +570,15 @@ getData()
         }
       }
     }
+  }
+}
+
+@keyframes rotateNoChar {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
   }
 }
 </style>

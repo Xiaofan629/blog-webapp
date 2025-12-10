@@ -146,10 +146,100 @@ watch(() => route.name, () => {
 
 <style lang="scss">
 .blog_menu {
+  padding: 8px 0;
+  
   .arco-menu {
     position: inherit;
+    background-color: transparent;
+    border: none;
   }
 
+  // 菜单项基础样式
+  :deep(.arco-menu-item),
+  :deep(.arco-sub-menu-title) {
+    margin: 4px 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    height: 44px;
+    line-height: 44px;
+    
+    &:hover {
+      background-color: var(--color-fill-2);
+      transform: translateX(4px);
+    }
+  }
+
+  // 选中状态
+  :deep(.arco-menu-item-selected),
+  :deep(.arco-menu-item-selected:hover) {
+    background: linear-gradient(90deg, 
+      rgba(var(--arcoblue-6), 0.15) 0%, 
+      rgba(var(--arcoblue-6), 0.1) 100%);
+    color: var(--active);
+    font-weight: 600;
+    border-left: 3px solid var(--active);
+    padding-left: 13px;
+    
+    .arco-menu-icon {
+      color: var(--active);
+    }
+  }
+
+  // 图标样式
+  :deep(.arco-menu-icon) {
+    margin-right: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+  }
+
+  // 子菜单样式
+  :deep(.arco-sub-menu) {
+    .arco-sub-menu-title {
+      font-weight: 500;
+      
+      &:hover {
+        background-color: var(--color-fill-2);
+      }
+    }
+    
+    .arco-menu-item {
+      margin-left: 20px;
+      margin-right: 8px;
+      padding-left: 40px;
+      height: 40px;
+      line-height: 40px;
+      font-size: 14px;
+      
+      &:hover {
+        background-color: var(--color-fill-1);
+        transform: translateX(2px);
+      }
+    }
+    
+    .arco-menu-item-selected {
+      background: linear-gradient(90deg, 
+        rgba(var(--arcoblue-6), 0.12) 0%, 
+        rgba(var(--arcoblue-6), 0.08) 100%);
+      color: var(--active);
+      font-weight: 500;
+      border-left: 2px solid var(--active);
+      padding-left: 38px;
+    }
+  }
+
+  // 展开的子菜单
+  :deep(.arco-sub-menu-open) {
+    .arco-sub-menu-title {
+      color: var(--active);
+      font-weight: 600;
+      
+      .arco-menu-icon {
+        color: var(--active);
+      }
+    }
+  }
+
+  // 折叠按钮样式
   .arco-menu-collapse-button {
     position: absolute;
     right: 0;
@@ -157,6 +247,37 @@ watch(() => route.name, () => {
     transform: translate(50%, -50%);
     opacity: 0;
     transition: all .3s;
+    background: var(--color-bg-2);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    &:hover {
+      background: var(--color-bg-3);
+      transform: translate(50%, -50%) scale(1.1);
+    }
+  }
+  
+  // 滚动条样式
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-fill-3);
+    border-radius: 3px;
+    
+    &:hover {
+      background: var(--color-fill-4);
+    }
   }
 }
 
@@ -164,6 +285,24 @@ aside:hover {
   .blog_menu {
     .arco-menu-collapse-button {
       opacity: 1;
+    }
+  }
+}
+
+// 暗色主题适配
+body[arco-theme='dark'] {
+  .blog_menu {
+    :deep(.arco-menu-item-selected),
+    :deep(.arco-menu-item-selected:hover) {
+      background: linear-gradient(90deg, 
+        rgba(var(--arcoblue-6), 0.2) 0%, 
+        rgba(var(--arcoblue-6), 0.15) 100%);
+    }
+    
+    :deep(.arco-sub-menu .arco-menu-item-selected) {
+      background: linear-gradient(90deg, 
+        rgba(var(--arcoblue-6), 0.18) 0%, 
+        rgba(var(--arcoblue-6), 0.12) 100%);
     }
   }
 }
