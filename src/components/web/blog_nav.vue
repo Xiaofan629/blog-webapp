@@ -268,9 +268,10 @@ getData()
     }
 
     .left {
-      width: 70%;
+      flex: 1;
       display: flex;
       align-items: center;
+      min-width: 0;
       
       &.mobile {
         width: 100%;
@@ -278,7 +279,8 @@ getData()
       }
 
       .logo {
-        margin-right: 40px;
+        margin-right: 30px;
+        flex-shrink: 0;
         transition: all 0.3s ease;
         position: relative;
         display: flex;
@@ -342,13 +344,15 @@ getData()
       .nav {
         display: flex;
         align-items: center;
-        
+        flex-wrap: nowrap;
+        gap: 24px;
+
         > a {
-          margin-right: 35px;
           font-size: 17px;
           position: relative;
           color: #555555;
           padding: 5px 0;
+          white-space: nowrap;
           
           &:after {
             content: '';
@@ -370,6 +374,8 @@ getData()
       }
 
       .blog_search {
+        margin-left: 16px;
+
         svg {
           cursor: pointer;
           transition: all 0.3s ease;
@@ -488,7 +494,7 @@ getData()
     }
 
     .right {
-      width: 30%;
+      flex-shrink: 0;
       display: flex;
       justify-content: flex-end;
       align-items: center;
@@ -546,6 +552,35 @@ getData()
     background-color: rgba(0, 0, 0, 0.5);
     z-index: 999;
     backdrop-filter: blur(3px);
+  }
+}
+
+// 中等屏幕媒体查询
+@media screen and (min-width: 769px) and (max-width: 1200px) {
+  .blog_nav {
+    .blog_nav_container {
+      .left {
+        .logo {
+          margin-right: 20px;
+
+          .slogan {
+            font-size: 20px;
+          }
+
+          .en_slogan {
+            font-size: 11px;
+          }
+        }
+
+        .nav {
+          gap: 16px;
+
+          > a {
+            font-size: 15px;
+          }
+        }
+      }
+    }
   }
 }
 

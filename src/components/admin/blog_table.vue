@@ -38,17 +38,17 @@
         <div class="blog_table_source">
           <a-table :row-key=rowKey :columns="props.columns" :data="data.list"
             :row-selection="props.noCheck ? undefined : rowSelection" v-model:selectedKeys="selectedKeys"
-            :pagination="false">
+            :pagination="false" :scroll="{x: '100%'}">
             <template #columns>
               <template v-for="item in props.columns">
-                <a-table-column v-if="item.render" :title="item.title as string">
+                <a-table-column v-if="item.render" :title="item.title as string" :width="item.width" :fixed="item.fixed">
                   <template #cell="data">
                     <component :is="item.render(data) as Component"></component>
                   </template>
                 </a-table-column>
                 <a-table-column v-else-if="!item.slotName" :title="item.title as string"
-                  :data-index="item.dataIndex"></a-table-column>
-                <a-table-column :title="item.title as string"  :width="item.slotName === 'content' ? 500 : undefined" v-else>
+                  :data-index="item.dataIndex" :width="item.width" :fixed="item.fixed"></a-table-column>
+                <a-table-column :title="item.title as string" :width="item.width || (item.slotName === 'content' ? 500 : undefined)" :fixed="item.fixed" v-else>
                   <template #cell="{ record }" v-if="item.slotName === 'action'">
                     <div class="gvd_cell_actions">
                       <slot name="action_left" :record="record"></slot>
@@ -394,13 +394,9 @@ defineExpose({
 
     .blog_table_source {
       .gvd_cell_actions {
-        >button {
-          margin-right: 10px;
-
-          &:last-child {
-            margin-right: 0;
-          }
-        }
+        display: flex;
+        align-items: center;
+        gap: 10px;
       }
     }
 

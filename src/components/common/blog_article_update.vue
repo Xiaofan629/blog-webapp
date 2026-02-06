@@ -49,15 +49,39 @@
           </a-select>
           <a-button type="outline" style="margin-left: 10px" @click="randomCover">随机</a-button>
         </a-form-item>
-        <a-form-item label="原文地址">
+        <a-form-item label="原文地址" v-if="form.category !== '算法题'">
           <a-input v-model="form.link" placeholder="原文地址"></a-input>
         </a-form-item>
-        <a-form-item label="文章来源">
+        <a-form-item label="文章来源" v-if="form.category !== '算法题'">
           <a-input v-model="form.source" placeholder="文章来源"></a-input>
         </a-form-item>
         <a-form-item label="是否推荐">
           <a-switch v-model="form.is_recommend"></a-switch>
         </a-form-item>
+
+        <!-- 算法题基础信息（原题链接、来源平台、难度） -->
+        <template v-if="form.category === '算法题'">
+          <a-divider>算法题信息</a-divider>
+          <a-form-item label="原题链接">
+            <a-input v-model="algorithmExt.problem_link" placeholder="原题链接"></a-input>
+          </a-form-item>
+          <a-form-item label="来源平台">
+            <a-select v-model="algorithmExt.platform" placeholder="选择平台" allow-create>
+              <a-option value="LeetCode">LeetCode</a-option>
+              <a-option value="牛客">牛客</a-option>
+              <a-option value="洛谷">洛谷</a-option>
+              <a-option value="Codeforces">Codeforces</a-option>
+            </a-select>
+          </a-form-item>
+          <a-form-item label="难度">
+            <a-radio-group v-model="algorithmExt.difficulty">
+              <a-radio :value="1"><a-tag color="green">简单</a-tag></a-radio>
+              <a-radio :value="2"><a-tag color="orange">中等</a-tag></a-radio>
+              <a-radio :value="3"><a-tag color="red">困难</a-tag></a-radio>
+            </a-radio-group>
+          </a-form-item>
+        </template>
+
         <a-form-item label="预览" v-if="form.title && form.image_url && form.category" content-class="preview_body">
           <Blog_article_item :data="form" preview></Blog_article_item>
         </a-form-item>
@@ -145,9 +169,21 @@ const form = reactive<articleUpdateType & articleDataType>({
   look_count: Random.integer(0, 100),
 })
 
+// 算法题基础信息
+const algorithmExt = reactive({
+  problem_link: '',
+  platform: '',
+  difficulty: 2,
+})
+
 watch(() => props.data, () => {
   Object.assign(form, props.data)
-
+  // 同步算法题基础信息
+  if (props.data.ext) {
+    algorithmExt.problem_link = props.data.ext.problem_link || ''
+    algorithmExt.platform = props.data.ext.platform || ''
+    algorithmExt.difficulty = props.data.ext.difficulty || 2
+  }
 }, {deep: true, immediate: true})
 
 
@@ -181,9 +217,30 @@ function beforeOpen() {
   }
 }
 
+// 保存前同步算法题基础信息到 form.ext，并自动填充标签
+function syncAlgorithmExt() {
+  if (form.category === '算法题') {
+    form.ext = {
+      ...form.ext,
+      problem_link: algorithmExt.problem_link,
+      platform: algorithmExt.platform,
+      difficulty: algorithmExt.difficulty,
+    }
+    // 自动生成标签：来源平台 + 每个解法的思路
+    const tags: string[] = []
+    if (algorithmExt.platform) tags.push(algorithmExt.platform)
+    const codeList = form.ext?.code_list as any[] || []
+    for (const code of codeList) {
+      if (code.title && !tags.includes(code.title)) tags.push(code.title)
+    }
+    if (tags.length > 0) form.tags = tags
+  }
+}
+
 async function okHandler() {
   let v = await formRef.value.validate()
   if (v) return
+  syncAlgorithmExt()
   if (type === "update") {
     let res = await articleUpdateApi(form)
     Message.success("修改成功")
@@ -194,12 +251,12 @@ async function okHandler() {
     emits("update:visible", false)
     emits("ok", form)
   }
-
 }
 
 async function sendArticle() {
   let v = await formRef.value.validate()
   if (v) return
+  syncAlgorithmExt()
   if (type === "add") {
     emits("update:visible", false)
     emits("sendArticle", form)

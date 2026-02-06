@@ -34,6 +34,16 @@ export interface articleType {
     is_digg?: boolean
     next?: articleItem | null
     prev?: articleItem | null
+
+    // 通用扩展字段（算法题信息等）
+    ext?: Record<string, any>
+}
+
+// 代码解法
+export interface CodeSolution {
+    title: string
+    language: string
+    code: string
 }
 
 export interface articleItemType {
@@ -99,6 +109,8 @@ export interface articleUpdateType {
     title?: string
     is_recommend?: boolean
     image_url?: string
+    // 通用扩展字段
+    ext?: Record<string, any>
 }
 
 export function articleUpdateApi(data: articleUpdateType): Promise<baseResponse<string>> {
@@ -151,4 +163,36 @@ export function articleSearchApi(params: paramsType): Promise<baseResponse<artic
 // 文章推荐列表
 export function articleRecommendListApi(params: articleParamsType): Promise<baseResponse<articleType[]>>  {
     return useAxios.get("/api/article", {params})
+}
+
+// AI 总结请求参数
+export interface AIArticleSummaryRequest {
+    problem_content: string
+    code_list: CodeSolution[]
+    difficulty: number
+    platform: string
+}
+
+// AI 总结响应
+export interface AIArticleSummaryResponse {
+    title: string
+    abstract: string
+    content: string
+}
+
+// AI 生成算法题文章
+export function articleAISummaryApi(data: AIArticleSummaryRequest): Promise<baseResponse<AIArticleSummaryResponse>> {
+    return useAxios.post("/api/article/ai_summary", data)
+}
+
+// AI 优化文章请求参数
+export interface AIArticleOptimizeRequest {
+    content: string
+    title?: string
+    category?: string
+}
+
+// AI 优化文章内容
+export function articleAIOptimizeApi(data: AIArticleOptimizeRequest): Promise<baseResponse<AIArticleSummaryResponse>> {
+    return useAxios.post("/api/article/ai_optimize", data)
 }

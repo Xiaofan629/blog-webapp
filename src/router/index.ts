@@ -68,6 +68,16 @@ const router = createRouter({
                     name: "aboutme",
                     component: () => import('../views/web/aboutme.vue'),
                 },
+                {
+                    path: "changelog",
+                    name: "changelog",
+                    component: () => import('../views/web/changelog.vue'),
+                },
+                {
+                    path: "friendlinks",
+                    name: "friendlinks",
+                    component: () => import('../views/web/friendlinks.vue'),
+                },
             ]
         },
         {

@@ -103,15 +103,15 @@ const filterGroup: filterOptionType[] = [
 
 
 const columns = [
-  {title: '标题', slotName: 'title'},
-  {title: '分类', dataIndex: 'category'},
-  {title: '封面', slotName: 'image_url'},
-  {title: '推荐', slotName: 'is_recommend'},
-  {title: '作者', dataIndex: 'user_nick_name'},
-  {title: '标签', slotName: 'tags'},
-  {title: '文章数据', slotName: 'data'},
-  {title: '发布时间', slotName: 'created_at'},
-  {title: '操作', slotName: 'action'},
+  {title: '标题', slotName: 'title', width: 200},
+  {title: '分类', dataIndex: 'category', width: 80},
+  {title: '封面', slotName: 'image_url', width: 100},
+  {title: '推荐', slotName: 'is_recommend', width: 80},
+  {title: '作者', dataIndex: 'user_nick_name', width: 90},
+  {title: '标签', slotName: 'tags', width: 160},
+  {title: '文章数据', slotName: 'data', width: 140},
+  {title: '发布时间', slotName: 'created_at', width: 130},
+  {title: '操作', slotName: 'action', width: 260, fixed: 'right'},
 ]
 
 const updateVisible = ref(false)
@@ -131,10 +131,14 @@ function editArticleInfo(record: articleType) {
   recordData.title = record.title
   recordData.image_url = record.image_url
   recordData.is_recommend = record.is_recommend
+  recordData.ext = record.ext
 }
 
 function getList() {
-  blogTable.value.getList()
+  // ES 索引有延迟，等待 1 秒后再刷新列表
+  setTimeout(() => {
+    blogTable.value.getList()
+  }, 1000)
 }
 
 const createVisible = ref(false)
@@ -159,6 +163,8 @@ function editArticleContent(record: articleType) {
 
 .article_list_view {
   .article_data_col {
+    white-space: nowrap;
+
     > span {
       color: var(--color-text-2);
       @include marginRight(10px);

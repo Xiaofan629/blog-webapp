@@ -18,10 +18,36 @@
               <IconTags></IconTags>
               <a-tag v-for="(item, index) in data.tags" :color="articleTagColorList[index]">{{ item }}</a-tag>
             </div>
+            <!-- 算法题难度和平台信息 -->
+            <div class="algorithm-meta" v-if="data.category === '算法题' && data.ext?.difficulty">
+              <a-tag :color="difficultyColor">{{ difficultyText }}</a-tag>
+              <a-tag v-if="data.ext?.platform" color="arcoblue">{{ data.ext.platform }}</a-tag>
+              <a-button v-if="data.ext?.problem_link" type="outline" size="small" @click="openProblemLink">
+                <template #icon><IconLink /></template>
+                前往原题
+              </a-button>
+            </div>
           </div>
           <article>
             <MdPreview :editor-id="mdID" v-model="data.content" :theme="store.themeString"></MdPreview>
           </article>
+
+          <!-- 算法题代码解法展示 -->
+          <div class="algorithm-codes" v-if="data.category === '算法题' && data.ext?.code_list && data.ext.code_list.length > 0">
+            <div class="codes-header">
+              <IconCode /> 代码解法
+            </div>
+            <div class="code-item" v-for="(code, index) in data.ext.code_list" :key="index">
+              <div class="code-title">
+                <span class="code-index">解法 {{ index + 1 }}</span>
+                <span class="code-name" v-if="code.title">{{ code.title }}</span>
+                <a-tag size="small">{{ code.language }}</a-tag>
+              </div>
+              <div class="code-content">
+                <MdPreview :editor-id="`code-${index}`" :model-value="'```' + code.language + '\n' + code.code + '\n```'" :theme="store.themeString"></MdPreview>
+              </div>
+            </div>
+          </div>
           <div class="next_prev">
             <div class="prev">
               上一篇：
@@ -80,7 +106,7 @@ import Blog_footer from "@/components/web/blog_footer.vue";
 import Blog_user_info_preview from "@/components/common/blog_user_info_preview.vue";
 import Blog_comment from "@/components/common/blog_comment.vue";
 import { articleDetailApi } from "@/api/article_api";
-import { nextTick, reactive, ref, watch } from "vue";
+import { nextTick, reactive, ref, watch, computed } from "vue";
 import type { articleType } from "@/api/article_api";
 import { dateFormat, relativeCurrentTime } from "@/utils/date";
 import { MdPreview, MdCatalog } from "md-editor-v3";
@@ -88,7 +114,7 @@ import "md-editor-v3/lib/preview.css"
 import { useStore } from "@/stores";
 import { articleTagColorList } from "@/global/global";
 import Blog_card from "@/components/common/blog_card.vue";
-import { IconThumbUpFill, IconStarFill, IconDoubleUp, IconMessage } from "@arco-design/web-vue/es/icon";
+import { IconThumbUpFill, IconStarFill, IconDoubleUp, IconMessage, IconLink, IconCode } from "@arco-design/web-vue/es/icon";
 import { articleDiggApi, articleCollectsPostApi } from "@/api/article_api";
 import { Message } from "@arco-design/web-vue";
 import { onUnmounted, onMounted } from "vue";
@@ -128,11 +154,41 @@ const data = reactive<articleType>({
 })
 const isCatalogShow = ref(false)
 
+// 算法题难度显示
+const difficultyText = computed(() => {
+  const map: Record<number, string> = { 1: '简单', 2: '中等', 3: '困难' }
+  return map[data.ext?.difficulty || 2] || '中等'
+})
+
+const difficultyColor = computed(() => {
+  const map: Record<number, string> = { 1: 'green', 2: 'orange', 3: 'red' }
+  return map[data.ext?.difficulty || 2] || 'orange'
+})
+
+function openProblemLink() {
+  if (data.ext?.problem_link) {
+    window.open(data.ext.problem_link, '_blank')
+  }
+}
+
 async function getData() {
   try {
     isCatalogShow.value = false
     let res = await articleDetailApi(id.value)
     Object.assign(data, res.data)
+    // 兼容旧数据：旧格式算法题字段在顶层，归并到 ext
+    if (data.category === '算法题' && !data.ext) {
+      const raw = res.data as any
+      if (raw.difficulty || raw.platform || raw.problem_link || raw.code_list) {
+        data.ext = {
+          difficulty: raw.difficulty,
+          platform: raw.platform,
+          problem_link: raw.problem_link,
+          problem_content: raw.problem_content,
+          code_list: raw.code_list,
+        }
+      }
+    }
     isCatalogShow.value = true
   } catch (error) {
     // 文章不存在
@@ -352,10 +408,67 @@ watch(() => route.params, () => {
               }
             }
           }
+
+          .algorithm-meta {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+          }
         }
 
         .md-editor {
           background-color: var(--color-bg-1);
+        }
+
+        .algorithm-codes {
+          background-color: var(--color-bg-1);
+          margin-top: 1px;
+          padding: 20px;
+
+          .codes-header {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          }
+
+          .code-item {
+            margin-bottom: 16px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            overflow: hidden;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+
+            .code-title {
+              padding: 12px 16px;
+              background: var(--color-fill-1);
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              border-bottom: 1px solid var(--color-border);
+
+              .code-index {
+                font-weight: 600;
+                color: var(--active);
+              }
+
+              .code-name {
+                color: var(--color-text-1);
+              }
+            }
+
+            .code-content {
+              .md-editor {
+                border-radius: 0;
+              }
+            }
+          }
         }
 
         .next_prev {

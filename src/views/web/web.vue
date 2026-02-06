@@ -30,4 +30,10 @@ store.loadSiteInfo()
     --container_width: 1000px;
   }
 }
+
+@media screen and (min-width: 768px) and (max-width: 1200px) {
+  body {
+    --container_width: 95%;
+  }
+}
 </style>
