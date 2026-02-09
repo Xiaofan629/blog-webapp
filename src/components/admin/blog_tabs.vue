@@ -1,19 +1,16 @@
 <template>
   <div class="blog_tabs">
-    <swiper
-        :slides-per-view="slidesPerView"
-        class="mySwiper"
-    >
-      <swiper-slide v-for="(item, index) in tabList" :key="item.name">
-       <span
-           :class="{blog_tab: true, active: route.name === item.name}"
-           @click="clickTab(item)"
-           @click.middle="closeTab(item)">
-      {{ item.title }}
-      <IconClose @click.stop="closeTab(item)" v-if="item.name !== 'home'"></IconClose>
-       </span>
-      </swiper-slide>
-    </swiper>
+    <div class="tabs_scroll">
+      <span
+          v-for="(item, index) in tabList"
+          :key="item.name"
+          :class="{blog_tab: true, active: route.name === item.name}"
+          @click="clickTab(item)"
+          @click.middle="closeTab(item)">
+        {{ item.title }}
+        <IconClose @click.stop="closeTab(item)" v-if="item.name !== 'home'"></IconClose>
+      </span>
+    </div>
 
     <span @click="closeAllTab" class="blog_tab close_all_tab">全部关闭</span>
   </div>
@@ -22,44 +19,9 @@
 <script setup lang="ts">
 import {IconClose} from "@arco-design/web-vue/es/icon";
 import type {Ref} from "vue";
-import {ref, watch, onMounted} from "vue";
+import {ref, watch} from "vue";
 import {useRoute, useRouter} from "vue-router";
-import {Swiper, SwiperSlide} from 'swiper/vue';
 import type {tabType} from "@/types";
-
-const slidesPerView = ref(12)
-
-onMounted(() => {
-  // 总宽度
-  let mySwiper = (document.querySelector(".mySwiper") as Element)
-  let mySwiperWith = 1200
-  if (mySwiper != null) {
-    mySwiperWith = mySwiper.clientWidth
-  }
-  // 实际宽度
-  let actual = (document.querySelector(".swiper-wrapper") as Element)
-  let actualWidth = 1200
-  if (mySwiper != null) {
-    actualWidth = actual.scrollWidth
-  }
-
-  if (actualWidth <= mySwiperWith) {
-    return
-  }
-  let swiperSlideList = document.querySelectorAll(".swiper-wrapper .swiper-slide")
-
-  let sum = 0
-  let count = 0
-
-  for (const slide of swiperSlideList) {
-    sum += slide.clientWidth
-    if (sum > mySwiperWith) {
-      break
-    }
-    count++
-  }
-  slidesPerView.value = count
-})
 
 const route = useRoute()
 const router = useRouter()
@@ -158,22 +120,17 @@ function inList(name: string): boolean {
   position: relative;
   background-color: var(--color-bg-1);
 
-  .mySwiper {
+  .tabs_scroll {
     width: calc(100% - 94px);
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
     white-space: nowrap;
     height: 100%;
     display: flex;
     align-items: center;
 
-    .swiper-wrapper {
-      display: flex;
-      justify-content: start;
-      width: 100%;
-
-      .swiper-slide {
-        width: auto !important;
-      }
+    &::-webkit-scrollbar {
+      height: 0;
     }
   }
 
