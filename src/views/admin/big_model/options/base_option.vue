@@ -13,14 +13,12 @@ import {bigModelSettingsUpdateApi} from "@/api/big_model_api";
 const store = useStore()
 const form = reactive<bigModelSettingsType>({
   name: "",
-  enable: false,
   api_key: "",
   api_secret: "",
   title: "",
   prompt: "",
   slogan: "",
   help: "",
-  order: 0,
 })
 
 const bigModelList = ref<bigModelUsableType[]>([])
@@ -91,12 +89,6 @@ getData()
         </a-form-item>
         <a-form-item label="slogan">
           <a-textarea v-model="form.slogan" :auto-size="{minRows:3, maxRows: 5}" placeholder="slogan"></a-textarea>
-        </a-form-item>
-        <a-form-item label="菜单序号">
-          <a-input-number v-model="form.order"></a-input-number>
-        </a-form-item>
-        <a-form-item label="是否启用">
-          <a-switch v-model="form.enable"></a-switch>
         </a-form-item>
         <a-form-item>
           <a-button @click="update" type="primary"> 更新</a-button>

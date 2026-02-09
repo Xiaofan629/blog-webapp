@@ -52,14 +52,12 @@ const siteInfo: siteInfoType = {
 
 const bigModelInfo: bigModelSettingsType = {
     name: "",
-    enable: false,
     api_key: "",
     api_secret: "",
     title: "",
     prompt: "",
     slogan: "",
     help: "",
-    order: 0,
 }
 const userRoleHistoryList :roleSingleType[] = []
 export const useStore = defineStore('counter', {

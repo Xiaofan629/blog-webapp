@@ -6,8 +6,6 @@ import type {tagType} from "@/api/tag_api";
 // 大模型配置
 export interface bigModelSettingsType {
     name: string // 当前正在使用的大模型名字
-    enable: boolean // 是否启用
-    order: number // 菜单序号
     api_key: string // key
     api_secret: string
     title: string // 大模型名称

@@ -16,6 +16,9 @@ import type {VNode} from "vue";
 
 const store = useStore()
 const router = useRouter()
+
+store.getBigModelInfo()
+
 const tag_list = ref<squareType[]>([])
 const useRoleList = ref<roleSingleType[]>([])
 const activeTag = ref<number>(0)

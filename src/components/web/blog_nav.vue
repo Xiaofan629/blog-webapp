@@ -83,8 +83,6 @@ import type {menuNameType} from "@/api/menu_api";
 import {reactive, ref, onMounted} from "vue";
 import {onUnmounted} from "vue";
 import Blog_search from "@/components/web/blog_search.vue";
-import {bigModelSettingsApi} from "@/api/big_model_api";
-import type {bigModelSettingsType} from "@/api/big_model_api";
 
 interface Props {
   noScroll?: boolean // 不需要滚动监听
@@ -159,16 +157,6 @@ async function getData() {
   }
   let res = await menuNameListApi()
   navList.value = res.data
-  if (store.bigModelInfo.enable){
-    // 大模型启用
-    // 在特定位置加入大模型菜单
-    // navList.value
-    navList.value.splice(store.bigModelInfo.order, 0, {
-      id: 12345,
-      title: "大模型",
-      path: "/bigModel/square"
-    })
-  }
   sessionStorage.setItem("navList", JSON.stringify(navList.value))
 }
 

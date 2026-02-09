@@ -23,6 +23,33 @@
             </div>
           </a>
         </div>
+
+        <div class="apply-section">
+          <h2 class="apply-title">申请友链</h2>
+          <p class="apply-desc">欢迎互换友链，请填写以下信息，我会尽快处理</p>
+          <a-form :model="form" ref="formRef" layout="vertical" class="apply-form">
+            <a-form-item field="name" label="站点名称" :rules="[{required: true, message: '请输入站点名称'}]">
+              <a-input v-model="form.name" placeholder="请输入你的站点名称" />
+            </a-form-item>
+            <a-form-item field="url" label="站点地址" :rules="[{required: true, message: '请输入站点地址'}]">
+              <a-input v-model="form.url" placeholder="https://example.com" />
+            </a-form-item>
+            <a-form-item field="avatar" label="头像地址">
+              <a-input v-model="form.avatar" placeholder="https://example.com/avatar.png" />
+            </a-form-item>
+            <a-form-item field="desc" label="站点描述">
+              <a-textarea v-model="form.desc" placeholder="简单介绍一下你的站点" :max-length="200" show-word-limit :auto-size="{minRows: 2, maxRows: 4}" />
+            </a-form-item>
+            <a-form-item field="email" label="联系邮箱" :rules="[{type: 'email', message: '请输入正确的邮箱格式'}]">
+              <a-input v-model="form.email" placeholder="your@email.com" />
+            </a-form-item>
+            <a-form-item>
+              <div style="display: flex; justify-content: center; width: 100%;">
+                <a-button type="primary" :loading="submitting" @click="handleSubmit">提交申请</a-button>
+              </div>
+            </a-form-item>
+          </a-form>
+        </div>
       </div>
     </main>
     <Blog_footer></Blog_footer>
@@ -30,8 +57,11 @@
 </template>
 
 <script setup lang="ts">
+import { ref, reactive } from "vue";
+import { Message } from "@arco-design/web-vue";
 import Blog_nav from "@/components/web/blog_nav.vue";
 import Blog_footer from "@/components/web/blog_footer.vue";
+import { friendLinkApplyApi } from "@/api/friend_link_api";
 
 interface FriendLink {
   name: string
@@ -45,11 +75,36 @@ const links: FriendLink[] = [
   {
     name: '本磊',
     url: 'https://segmentfault.com/u/ddup365',
-    avatar: 'https://avatar-static.segmentfault.com/default_avatar.png',
+    avatar: 'https://xiaofan-image.oss-cn-beijing.aliyuncs.com/blog/uploads/2026-02-10/jpg/01-50-06_mmexport1770657167359.jpg',
     role: '前端开发工程师',
     desc: '知乎同事，深耕 Web 前端开发。',
   },
 ]
+
+const formRef = ref()
+const submitting = ref(false)
+const form = reactive({
+  name: '',
+  url: '',
+  avatar: '',
+  desc: '',
+  email: '',
+})
+
+const handleSubmit = () => {
+  formRef.value?.validate().then((errors: any) => {
+    if (errors) return
+    submitting.value = true
+    friendLinkApplyApi(form).then(() => {
+      Message.success('提交成功，感谢你的申请！')
+      formRef.value?.resetFields()
+    }).catch(() => {
+      Message.error('提交失败，请稍后再试')
+    }).finally(() => {
+      submitting.value = false
+    })
+  })
+}
 </script>
 
 <style scoped>
@@ -156,6 +211,32 @@ const links: FriendLink[] = [
       -webkit-box-orient: vertical;
     }
   }
+}
+
+.apply-section {
+  margin-top: 50px;
+  padding-top: 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+.apply-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-1);
+  margin: 0 0 8px;
+}
+
+.apply-desc {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-3);
+  margin: 0 0 30px;
+}
+
+.apply-form {
+  max-width: 500px;
+  margin: 0 auto;
 }
 
 @media screen and (max-width: 768px) {
