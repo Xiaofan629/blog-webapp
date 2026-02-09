@@ -86,6 +86,11 @@ function search() {
 
       > .right {
         width: 380px;
+        flex-shrink: 0;
+        overflow: hidden;
+        @media screen and (max-width: 1200px) {
+          width: 280px;
+        }
         @media screen and (max-width: 768px) {
           display: none;
         }
@@ -93,6 +98,10 @@ function search() {
 
       > .left {
         width: calc(100% - 400px);
+        min-width: 0;
+        @media screen and (max-width: 1200px) {
+          width: calc(100% - 300px);
+        }
         @media screen and (max-width: 768px) {
           width: 100%;
         }
