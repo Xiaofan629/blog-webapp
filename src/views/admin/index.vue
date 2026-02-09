@@ -35,7 +35,7 @@ import {IconHome, IconDown, IconMenu} from '@arco-design/web-vue/es/icon';
 import type {Component} from "vue";
 import {useRouter} from "vue-router";
 import {useRoute} from "vue-router";
-import {ref, watch} from "vue";
+import {ref} from "vue";
 import Blog_bread_crumb from "@/components/admin/blog_bread_crumb.vue";
 import Blog_logo from "@/components/admin/blog_logo.vue";
 import Blog_tabs from "@/components/admin/blog_tabs.vue";
@@ -50,7 +50,7 @@ const router = useRouter()
 
 const mobileMenuVisible = ref(false)
 
-watch(() => route.name, () => {
+router.afterEach(() => {
   mobileMenuVisible.value = false
 })
 
