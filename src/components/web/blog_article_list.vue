@@ -114,4 +114,33 @@ function pageChange() {
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .blog_article_list {
+    .blog_article_item {
+      margin-bottom: 12px;
+
+      &:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .info {
+        .title {
+          font-size: 16px;
+        }
+      }
+    }
+
+    .page {
+      padding: 15px 5px;
+
+      .arco-pagination-item {
+        min-width: 28px;
+        height: 28px;
+        line-height: 28px;
+      }
+    }
+  }
+}
 </style>

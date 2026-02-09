@@ -302,4 +302,66 @@ getData()
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .search_view {
+    main {
+      padding-top: 70px;
+
+      .container {
+        padding: 0 10px;
+
+        .head {
+          flex-direction: column;
+          gap: 10px;
+          padding: 15px;
+
+          .slogan {
+            font-size: 14px;
+          }
+
+          .search_ipt {
+            width: 100%;
+            margin: 0;
+          }
+        }
+
+        .action {
+          padding: 10px 15px 15px;
+
+          .item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+
+            span {
+              margin-right: 5px;
+              font-size: 13px;
+              padding: 4px 8px;
+            }
+          }
+        }
+
+        .source .article_list {
+          grid-template-columns: repeat(2, 1fr);
+          grid-column-gap: 10px;
+          grid-row-gap: 15px;
+
+          .item .bottom {
+            padding: 10px;
+
+            .title {
+              font-size: 14px;
+            }
+
+            .data {
+              font-size: 12px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
 </style>

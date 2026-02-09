@@ -502,15 +502,52 @@ watch(() => route.params, () => {
 @media screen and (max-width: 768px) {
   .article_view {
     main {
+      padding-top: 10px;
+      padding-bottom: 10px;
+
       .container {
         flex-direction: column;
-        
+        padding: 0 10px;
+
         aside {
-          display: none; // 在移动端隐藏侧边栏
+          display: none;
         }
-        
+
         .article_container {
-          width: 100%; // 文章内容区域占满宽度
+          width: 100%;
+
+          .head {
+            padding: 15px;
+
+            .title {
+              font-size: 18px;
+            }
+
+            .date {
+              font-size: 13px;
+            }
+
+            .algorithm-meta {
+              flex-wrap: wrap;
+              gap: 8px;
+            }
+          }
+
+          .algorithm-codes {
+            padding: 15px;
+
+            .code-item .code-title {
+              flex-wrap: wrap;
+              padding: 10px 12px;
+            }
+          }
+
+          .next_prev {
+            flex-direction: column;
+            gap: 10px;
+            padding: 15px;
+            font-size: 14px;
+          }
         }
       }
     }

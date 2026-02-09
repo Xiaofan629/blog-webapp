@@ -52,4 +52,21 @@ const props = defineProps<Props>()
     padding: 20px;
   }
 }
+
+@media screen and (max-width: 768px) {
+  .blog_card {
+    .head {
+      padding: 12px 15px;
+      height: auto;
+
+      .title {
+        font-size: 16px;
+      }
+    }
+
+    .body {
+      padding: 12px 15px;
+    }
+  }
+}
 </style>

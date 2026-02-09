@@ -289,93 +289,89 @@ getData()
   .news_view {
     main {
       .container {
-        width: 100% !important;
-        padding: 0 10px !important;
-        box-sizing: border-box !important;
-        
+        padding: 0 10px;
+
         .news_detail {
-          width: 100% !important;
-          display: flex !important;
-          flex-direction: row !important;
-          overflow: hidden !important;
-          
+          flex-direction: row;
+          overflow: hidden;
+
           aside {
-            min-width: 80px !important;
-            width: 80px !important;
-            flex-shrink: 0 !important;
-            padding: 5px 0 !important;
-            
+            min-width: 80px;
+            width: 80px;
+            flex-shrink: 0;
+            padding: 5px 0;
+
             .item {
-              height: 50px !important;
-              flex-direction: column !important;
-              font-size: 12px !important;
-              
+              height: 50px;
+              flex-direction: column;
+              font-size: 12px;
+
               img {
-                width: 22px !important;
-                height: 22px !important;
+                width: 22px;
+                height: 22px;
               }
-              
+
               span {
-                margin-left: 0 !important;
-                margin-top: 3px !important;
-                font-size: 10px !important;
-                width: 100% !important;
-                text-align: center !important;
-                overflow: hidden !important;
-                text-overflow: ellipsis !important;
+                margin-left: 0;
+                margin-top: 3px;
+                font-size: 10px;
+                width: 100%;
+                text-align: center;
+                overflow: hidden;
+                text-overflow: ellipsis;
               }
             }
           }
-          
+
           .content {
-            width: calc(100% - 80px) !important;
-            min-width: 0 !important;
-            
+            width: calc(100% - 80px);
+            min-width: 0;
+
             .head {
-              padding: 0 5px !important;
-              height: 50px !important;
-              
+              padding: 0 5px;
+              height: 50px;
+
               img {
-                width: 24px !important;
-                height: 24px !important;
-                flex-shrink: 0 !important;
+                width: 24px;
+                height: 24px;
+                flex-shrink: 0;
               }
-              
+
               span {
-                font-size: 14px !important;
-                white-space: nowrap !important;
-                overflow: hidden !important;
-                text-overflow: ellipsis !important;
+                font-size: 14px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
               }
             }
-            
+
             .body {
-              padding: 5px !important;
-              
+              padding: 5px;
+
               .item {
-                margin-bottom: 8px !important;
-                
+                margin-bottom: 8px;
+
                 .index {
-                  width: 16px !important;
-                  height: 16px !important;
-                  margin-right: 3px !important;
-                  flex-shrink: 0 !important;
-                  font-size: 11px !important;
+                  width: 16px;
+                  height: 16px;
+                  margin-right: 3px;
+                  flex-shrink: 0;
+                  font-size: 11px;
                 }
-                
+
                 .title {
-                  width: calc(100% - 60px) !important;
-                  font-size: 13px !important;
-                  overflow: hidden !important;
-                  text-overflow: ellipsis !important;
-                  white-space: nowrap !important;
+                  width: calc(100% - 60px);
+                  font-size: 13px;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
                 }
-                
+
                 .hot {
-                  font-size: 11px !important;
-                  max-width: 50px !important;
-                  text-align: right !important;
-                  flex-shrink: 0 !important;
+                  font-size: 11px;
+                  max-width: 50px;
+                  text-align: right;
+                  flex-shrink: 0;
                 }
               }
             }

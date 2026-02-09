@@ -151,4 +151,34 @@ const props = defineProps<Props>()
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .blog_article_item {
+    height: auto;
+    flex-direction: column;
+    padding: 12px;
+
+    .cover {
+      width: 100%;
+      height: 150px;
+      border-radius: 5px;
+    }
+
+    .info {
+      width: 100%;
+      padding-left: 0;
+      padding-top: 10px;
+
+      .title {
+        font-size: 15px;
+      }
+
+      .data {
+        flex-wrap: wrap;
+        gap: 5px;
+        font-size: 12px;
+      }
+    }
+  }
+}
 </style>

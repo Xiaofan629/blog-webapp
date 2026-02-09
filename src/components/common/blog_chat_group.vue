@@ -496,4 +496,41 @@ function sendData() {
 
 
 }
+
+@media screen and (max-width: 768px) {
+  .blog_chat_group_components {
+    .head {
+      height: 55px;
+
+      .title {
+        font-size: 14px;
+      }
+
+      .manage {
+        position: static;
+        margin-top: 5px;
+      }
+    }
+
+    .record_list {
+      padding: 10px;
+      height: calc(100vh - 350px);
+
+      .message .avatar {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    .footer {
+      height: 160px;
+      padding: 10px;
+
+      .send_button {
+        left: 15px;
+        bottom: 15px;
+      }
+    }
+  }
+}
 </style>

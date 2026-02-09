@@ -118,24 +118,24 @@ function search() {
   }
 }
 
-// 添加移动端适配
 @media screen and (max-width: 768px) {
   .index_view {
     main {
       margin-top: 10px;
-      
+
       .container {
         padding: 0 10px;
-        
+        flex-direction: column;
+
         .blog_card {
-          margin-bottom: 15px;
-          
-          .head {
-            padding: 10px 15px;
-          }
-          
-          .body {
-            padding: 15px;
+          margin-bottom: 12px;
+        }
+
+        > .left .article_card .head {
+          .right {
+            .arco-input-search {
+              width: 150px;
+            }
           }
         }
       }

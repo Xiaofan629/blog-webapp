@@ -27,4 +27,16 @@ import Blog_chat_group from "@/components/common/blog_chat_group.vue";
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .chat_view {
+    main {
+      padding-top: 60px;
+
+      .container {
+        padding: 0 10px;
+      }
+    }
+  }
+}
 </style>

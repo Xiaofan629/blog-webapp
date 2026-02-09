@@ -138,4 +138,39 @@ getData()
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .blog_footer {
+    padding: 20px 10px;
+
+    .blog_footer_container {
+      flex-direction: column;
+      align-items: center;
+
+      .left {
+        width: 100%;
+        margin-bottom: 20px;
+
+        .date {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+
+          .create_site_date {
+            margin-right: 0;
+            margin-bottom: 5px;
+          }
+        }
+      }
+
+      .right {
+        width: 100%;
+
+        a {
+          margin-right: 20px;
+        }
+      }
+    }
+  }
+}
 </style>

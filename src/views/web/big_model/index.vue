@@ -118,4 +118,55 @@ watch(() => store.isLogin, () => {
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .big_model_view {
+    main {
+      padding: 10px;
+      flex-direction: column;
+      height: auto;
+      min-height: calc(100vh - 60px);
+
+      .menu {
+        width: 100%;
+        height: auto;
+        max-height: 200px;
+
+        .role_list {
+          display: flex;
+          overflow-x: auto;
+          overflow-y: hidden;
+          height: auto;
+
+          .item {
+            flex-shrink: 0;
+            padding: 10px;
+            flex-direction: column;
+            text-align: center;
+            width: 80px;
+
+            .avatar {
+              width: 32px;
+              height: 32px;
+            }
+
+            .content {
+              margin-left: 0;
+              margin-top: 5px;
+
+              .abs {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+
+      .view {
+        margin-left: 0;
+        margin-top: 10px;
+      }
+    }
+  }
+}
 </style>

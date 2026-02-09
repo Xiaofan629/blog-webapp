@@ -191,4 +191,64 @@ function checkTag(record: squareType) {
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .role_square_view {
+    padding: 10px;
+
+    .banner {
+      .head {
+        font-size: 22px;
+        margin-top: 10px;
+      }
+
+      .slogan {
+        margin-top: 15px;
+        font-size: 14px;
+      }
+    }
+
+    .role_tags {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      .item {
+        margin-right: 0;
+        padding: 6px 16px;
+        font-size: 13px;
+      }
+    }
+
+    .role_list {
+      grid-template-columns: repeat(3, 1fr);
+      grid-row-gap: 15px;
+      grid-column-gap: 15px;
+      margin-top: 20px;
+
+      .item {
+        height: 160px;
+        padding: 10px;
+
+        &:hover {
+          transform: none;
+        }
+
+        img {
+          width: 40px;
+          height: 40px;
+        }
+
+        .title {
+          font-size: 14px;
+        }
+
+        .abs {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
 </style>

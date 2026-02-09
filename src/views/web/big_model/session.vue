@@ -699,4 +699,102 @@ async function chatRemove() {
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .session_view {
+    flex-direction: column;
+
+    .left {
+      width: 100%;
+      height: calc(100vh - 280px);
+
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 10px;
+        font-size: 14px;
+
+        .model-left {
+          padding-left: 5px;
+
+          .model-name {
+            font-size: 12px;
+          }
+        }
+
+        .title-group {
+          font-size: 16px;
+        }
+
+        .head-buttons {
+          padding-right: 5px;
+        }
+      }
+
+      .chat_list {
+        padding: 10px;
+        height: calc(100vh - 400px);
+
+        .item {
+          .avatar {
+            width: 36px;
+            height: 36px;
+          }
+
+          .container {
+            width: calc(100% - 80px);
+          }
+        }
+      }
+
+      .chat_menu {
+        padding: 10px;
+
+        .ipt {
+          margin-left: 0;
+        }
+      }
+    }
+
+    .right {
+      width: 100%;
+      height: auto;
+      max-height: 200px;
+      overflow-y: auto;
+
+      .role_info {
+        padding: 10px;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+
+        .abs {
+          display: none;
+        }
+      }
+
+      .session_list {
+        padding: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        .add_session {
+          margin-bottom: 0;
+          height: 32px;
+        }
+
+        .item {
+          margin-bottom: 0;
+          padding: 8px;
+
+          .edit, .delete {
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+}
 </style>

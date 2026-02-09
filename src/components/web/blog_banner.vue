@@ -137,4 +137,22 @@ watch(() => props.data, () => {
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .blog_banner {
+    height: 400px;
+
+    .head {
+      width: 90%;
+
+      .slogan {
+        font-size: 20px;
+      }
+
+      .abstract {
+        font-size: 14px;
+      }
+    }
+  }
+}
 </style>

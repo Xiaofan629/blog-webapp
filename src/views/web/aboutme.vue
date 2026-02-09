@@ -432,32 +432,62 @@ export default {
 @media screen and (max-width: 768px) {
     .aboutme_view {
         main {
-            padding: 100px 10px 20px;
+            padding: 80px 10px 20px;
 
             .container {
-                padding: 20px;
+                padding: 15px;
+
+                .main-title {
+                    font-size: 28px;
+                    margin-bottom: 20px;
+                }
 
                 h1 {
-                    font-size: 28px;
+                    font-size: 22px;
+                    margin: 25px 0 15px;
+                    padding-left: 15px;
                 }
 
                 h2 {
-                    font-size: 22px;
+                    font-size: 18px;
+                    margin: 20px 0 10px;
                 }
 
                 h3 {
-                    font-size: 18px;
+                    font-size: 16px;
                 }
 
                 p {
                     font-size: 14px;
+                    padding-left: 12px;
                 }
 
                 figure {
                     padding: 10px;
+                    margin: 15px 0;
+                }
+
+                .arco-carousel {
+                    height: 300px;
+
+                    .arco-carousel-item {
+                        min-height: 250px;
+                        padding: 15px;
+                    }
+
+                    .arrow {
+                        width: 32px;
+                        height: 32px;
+                        font-size: 16px;
+                    }
                 }
             }
         }
+    }
+
+    .thumbnail-carousel .thumbnail-container .thumbnail-item {
+        width: 40px;
+        height: 40px;
     }
 }
 
