@@ -433,6 +433,8 @@ getData()
           padding: 20px 15px;
           display: flex;
           flex-direction: column;
+          flex: 1;
+          overflow-y: auto;
           
           > a {
             margin: 0 0 15px 0;
