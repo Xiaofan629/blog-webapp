@@ -288,4 +288,24 @@ function jsonPreview() {
     display: none;
   }
 }
+
+@media screen and (max-width: 768px) {
+  .search_date {
+    display: none;
+  }
+
+  .search_addr {
+    display: none;
+  }
+
+  .search_user {
+    display: none;
+  }
+
+  .log_modal_body {
+    .log_modal_content > div {
+      padding: 10px;
+    }
+  }
+}
 </style>

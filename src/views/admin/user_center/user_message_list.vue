@@ -81,4 +81,28 @@ async function messageUserCheck(data: messageType) {
 
   }
 }
+
+@media screen and (max-width: 768px) {
+  .user_message_list_view {
+    flex-direction: column;
+
+    > div {
+      height: auto;
+      min-height: 0;
+    }
+
+    .user_menu {
+      width: 100%;
+      padding: 10px;
+      max-height: 200px;
+    }
+
+    .blog_message_record_component {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 10px;
+      min-height: calc(100vh - 400px);
+    }
+  }
+}
 </style>

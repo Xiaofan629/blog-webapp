@@ -33,4 +33,23 @@ import Blog_chat_group from "@/components/common/blog_chat_group.vue";
     overflow-y: auto;
   }
 }
+
+@media screen and (max-width: 768px) {
+  .chat_list_view {
+    flex-direction: column;
+    height: auto;
+
+    .record_list_view {
+      width: 100%;
+      height: calc(100vh - 400px);
+    }
+
+    .config {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      height: auto;
+    }
+  }
+}
 </style>

@@ -258,4 +258,36 @@ function messageUserCheck(data: messageType) {
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .message_list_view {
+    flex-direction: column;
+
+    > div {
+      height: auto;
+      max-height: 250px;
+    }
+
+    .user_list_menu {
+      width: 100%;
+      padding: 10px;
+    }
+
+    .user_menu {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 10px;
+      padding: 10px;
+    }
+
+    .user_record_menu {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 10px;
+      padding: 10px;
+      max-height: none;
+      min-height: 200px;
+    }
+  }
+}
 </style>

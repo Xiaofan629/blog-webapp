@@ -408,4 +408,48 @@ defineExpose({
   }
 
 }
+
+@media screen and (max-width: 768px) {
+  .blog_table {
+    .blog_table_head {
+      flex-wrap: wrap;
+      padding: 10px;
+      gap: 8px;
+
+      > div {
+        margin-right: 0;
+      }
+
+      .action_search {
+        width: 100%;
+        order: -1;
+      }
+
+      .action_filter {
+        flex-wrap: wrap;
+        gap: 8px;
+
+        > .arco-select {
+          margin-right: 0;
+        }
+      }
+
+      .action_flush {
+        position: static;
+      }
+    }
+
+    .blog_table_data {
+      padding: 10px;
+
+      .blog_table_source {
+        overflow-x: auto;
+      }
+
+      .blog_table_page {
+        margin-top: 10px;
+      }
+    }
+  }
+}
 </style>

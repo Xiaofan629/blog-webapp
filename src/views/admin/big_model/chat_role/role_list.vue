@@ -344,4 +344,29 @@ async function ok() {
   padding: 10px;
   border-top: 1px solid var(--color-border);
 }
+
+@media screen and (max-width: 768px) {
+  .role_add_modal {
+    flex-direction: column;
+
+    .left {
+      width: 100%;
+    }
+
+    .right {
+      width: 100%;
+      padding-left: 0;
+      margin-top: 15px;
+    }
+  }
+
+  .role_list_view .col_tag {
+    flex-wrap: wrap;
+    gap: 5px;
+
+    .arco-tag {
+      margin-left: 0;
+    }
+  }
+}
 </style>

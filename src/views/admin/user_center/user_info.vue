@@ -216,4 +216,33 @@ const bindEmailVisible = ref(false)
     width: calc(60% - 20px);
   }
 }
+
+@media screen and (max-width: 768px) {
+  .user_info_view {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+    overflow-y: auto;
+
+    .left {
+      width: 100%;
+
+      .action_group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        > button {
+          margin-right: 0;
+        }
+      }
+    }
+
+    .right {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 20px;
+    }
+  }
+}
 </style>

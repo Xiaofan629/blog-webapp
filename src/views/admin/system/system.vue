@@ -56,4 +56,35 @@
     padding: 20px;
   }
 }
+
+@media screen and (max-width: 768px) {
+  .system_view {
+    flex-direction: column;
+
+    .system_menu {
+      width: 100%;
+      height: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+      padding: 10px;
+      gap: 8px;
+
+      a {
+        height: 36px;
+        flex: 1;
+        min-width: calc(33% - 8px);
+        margin-bottom: 0;
+        font-size: 13px;
+      }
+    }
+
+    .system_container {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 10px;
+      min-height: auto;
+      padding: 10px;
+    }
+  }
+}
 </style>

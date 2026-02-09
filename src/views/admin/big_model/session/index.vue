@@ -226,4 +226,23 @@ async function chatRemove() {
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .big_model_chat_drawer {
+    .arco-drawer {
+      width: 90% !important;
+    }
+  }
+
+  .big_model_chat_list_view .item {
+    .avatar {
+      width: 36px;
+      height: 36px;
+    }
+
+    .container {
+      width: calc(100% - 80px);
+    }
+  }
+}
 </style>

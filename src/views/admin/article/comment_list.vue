@@ -144,4 +144,36 @@ function onPageChange(page: any, pageSize = 10) {
     margin-left: 20px;
   }
 }
+
+@media screen and (max-width: 768px) {
+  .comment_list_view {
+    flex-direction: column;
+
+    > div {
+      height: auto;
+    }
+
+    .article {
+      width: 100%;
+      padding: 10px;
+
+      .article_list {
+        max-height: 200px;
+        overflow-y: auto;
+      }
+
+      .page {
+        position: static;
+        transform: none;
+        margin-top: 10px;
+      }
+    }
+
+    .comment {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 10px;
+    }
+  }
+}
 </style>

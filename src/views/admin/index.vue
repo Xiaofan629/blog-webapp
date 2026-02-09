@@ -1,11 +1,15 @@
 <template>
   <div class="blog_admin">
-    <aside :class="{collapsed: store.collapsed}">
+    <div class="mobile_menu_overlay" v-if="mobileMenuVisible" @click="mobileMenuVisible = false"></div>
+    <aside :class="{collapsed: store.collapsed, mobile_show: mobileMenuVisible}">
       <Blog_logo></Blog_logo>
       <Blog_menu></Blog_menu>
     </aside>
     <main :class="{isLaptops: isLaptops1}">
       <div class="blog_head">
+        <div class="mobile_menu_btn" @click="mobileMenuVisible = !mobileMenuVisible">
+          <IconMenu></IconMenu>
+        </div>
         <Blog_bread_crumb></Blog_bread_crumb>
         <div class="blog_function_area">
           <IconHome class="action_icon" @click="goIndex"></IconHome>
@@ -27,10 +31,11 @@
 </template>
 <script setup lang="ts">
 import Blog_menu from "@/components/admin/blog_menu.vue";
-import {IconHome, IconDown,} from '@arco-design/web-vue/es/icon';
+import {IconHome, IconDown, IconMenu} from '@arco-design/web-vue/es/icon';
 import type {Component} from "vue";
 import {useRouter} from "vue-router";
 import {useRoute} from "vue-router";
+import {ref} from "vue";
 import Blog_bread_crumb from "@/components/admin/blog_bread_crumb.vue";
 import Blog_logo from "@/components/admin/blog_logo.vue";
 import Blog_tabs from "@/components/admin/blog_tabs.vue";
@@ -42,6 +47,8 @@ const isLaptops1 = isLaptops
 const store = useStore()
 const route = useRoute()
 const router = useRouter()
+
+const mobileMenuVisible = ref(false)
 
 function goIndex() {
   router.push({
@@ -95,6 +102,13 @@ function goIndex() {
       align-items: center;
       background-color: var(--color-bg-1);
 
+      .mobile_menu_btn {
+        display: none;
+        cursor: pointer;
+        font-size: 20px;
+        margin-right: 10px;
+      }
+
       .blog_function_area {
         display: flex;
         align-items: center;
@@ -124,6 +138,10 @@ function goIndex() {
   }
 }
 
+.mobile_menu_overlay {
+  display: none;
+}
+
 .fade-leave-to {
   opacity: 0;
   transform: translateX(30px);
@@ -141,6 +159,60 @@ function goIndex() {
 
 .fade-leave-active, .fade-enter-active {
   transition: all 0.3s ease-out;
+}
+
+@media screen and (max-width: 768px) {
+  .mobile_menu_overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+  }
+
+  .blog_admin {
+    aside {
+      position: fixed;
+      left: -240px;
+      top: 0;
+      z-index: 1000;
+      box-shadow: none;
+
+      &.mobile_show {
+        left: 0;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+      }
+    }
+
+    aside.collapsed {
+      left: -48px;
+
+      &.mobile_show {
+        left: 0;
+      }
+    }
+
+    main {
+      width: 100%;
+
+      .blog_head {
+        padding: 0 10px;
+
+        .mobile_menu_btn {
+          display: flex;
+          align-items: center;
+        }
+      }
+
+      .blog_container {
+        padding: 10px;
+        height: calc(100vh - 90px);
+      }
+    }
+  }
 }
 
 </style>

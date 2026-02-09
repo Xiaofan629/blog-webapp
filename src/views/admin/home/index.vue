@@ -272,4 +272,30 @@ const updateLogList: updateLogType[] = [
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .home_view {
+    .main {
+      flex-direction: column;
+
+      .left {
+        width: 100%;
+
+        .quick_entry .body {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+
+        .quick_entry .item {
+          margin-right: 0;
+        }
+      }
+
+      .right {
+        width: 100%;
+        margin-top: 20px;
+      }
+    }
+  }
+}
 </style>
