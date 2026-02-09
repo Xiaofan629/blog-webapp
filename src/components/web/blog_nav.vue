@@ -175,49 +175,49 @@ getData()
   z-index: 100;
 
   a, .slogan, .en_slogan, .menu-icon {
-    color: #555555;
+    color: var(--color-text-1);
     font-weight: 600;
   }
 
   &:not(.isShow) {
-    background: linear-gradient(to right, rgba(252, 252, 252, 0.9), rgba(255, 255, 255, 0.9), rgba(252, 252, 252, 0.9));
+    background: var(--color-bg-1);
     backdrop-filter: blur(5px);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
-    
+    border-bottom: 1px solid var(--color-border);
+
     a, .slogan, .en_slogan, .menu-icon {
-      color: #555555;
+      color: var(--color-text-1);
       font-weight: 600;
     }
   }
 
   &.isShow {
-    background: linear-gradient(to right, rgba(253, 253, 253, 0.97), rgba(255, 255, 255, 0.97), rgba(253, 253, 253, 0.97));
+    background: var(--color-bg-1);
     backdrop-filter: blur(5px);
-    color: #555555;
+    color: var(--color-text-1);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid var(--color-border);
 
     a, .slogan, .en_slogan, .menu-icon {
-      color: #555555;
+      color: var(--color-text-1);
     }
   }
 
   a {
     text-decoration: none;
-    color: #555555;
+    color: var(--color-text-1);
     transition: all 0.3s ease;
     font-weight: 600;
     letter-spacing: 0.5px;
     font-size: 17px;
 
     &.router-link-exact-active {
-      color: #333;
+      color: var(--color-text-1);
       font-weight: 700;
     }
-    
+
     &:hover {
-      color: #333;
+      color: var(--color-text-1);
       transform: translateY(-1px);
     }
   }
@@ -251,7 +251,7 @@ getData()
       
       .menu-icon {
         font-size: 26px;
-        color: #555555;
+        color: var(--color-text-1);
       }
     }
 
@@ -297,22 +297,20 @@ getData()
         .slogan {
           font-size: 26px;
           font-weight: 700;
-          color: #555555;
+          color: var(--color-text-1);
           letter-spacing: 0.8px;
-          
+
           span {
-            background: linear-gradient(to right, #555555, #777777);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--color-text-1);
+            -webkit-text-fill-color: var(--color-text-1);
           }
           
           .no-char {
             display: inline-block;
             transform-origin: center center;
-            -webkit-text-fill-color: #555555 !important;
+            -webkit-text-fill-color: var(--color-text-1) !important;
             background: none !important;
-            color: #555555;
+            color: var(--color-text-1);
           }
         }
         
@@ -325,7 +323,7 @@ getData()
           text-align: center;
           font-size: 14px;
           font-weight: 600;
-          color: #888888;
+          color: var(--color-text-3);
           font-style: italic;
         }
       }
@@ -339,10 +337,10 @@ getData()
         > a {
           font-size: 17px;
           position: relative;
-          color: #555555;
+          color: var(--color-text-1);
           padding: 5px 0;
           white-space: nowrap;
-          
+
           &:after {
             content: '';
             position: absolute;
@@ -350,7 +348,7 @@ getData()
             height: 2px;
             bottom: 0;
             left: 50%;
-            background: linear-gradient(to right, #555555, rgba(85, 85, 85, 0.3));
+            background: var(--color-text-2);
             transition: all 0.3s ease;
             border-radius: 2px;
           }
@@ -503,8 +501,8 @@ getData()
           border: none;
           
           &:hover {
-            background: #eeeeee;
-            color: #333333;
+            background: var(--color-fill-2);
+            color: var(--color-text-1);
             transform: translateY(-1px);
           }
           
@@ -523,10 +521,10 @@ getData()
         svg {
           cursor: pointer;
           transition: all 0.3s ease;
-          color: #555555;
-          
+          color: var(--color-text-2);
+
           &:hover {
-            color: #333;
+            color: var(--color-text-1);
           }
         }
       }
