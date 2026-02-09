@@ -260,6 +260,7 @@ getData()
       display: flex;
       align-items: center;
       min-width: 0;
+      overflow: hidden;
       
       &.mobile {
         width: 100%;
