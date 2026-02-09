@@ -91,6 +91,8 @@ const activeProject = ref<'all' | 'frontend' | 'backend'>('all')
 // 提交记录数据（按时间倒序排列）
 const commits = ref<CommitItem[]>([
     // 2026-02
+    { hash: '79a304e', type: 'feat', message: '友链页面新增友链申请表单（邮件通知管理员），移除大模型菜单启用配置改为目录数据表控制，前后台全部页面适配移动端响应式布局（统一 768px 断点），修复导航栏/登录页溢出截断、暗色主题未适配、侧边菜单导航后页面卡死等问题，替换 Swiper 为原生滚动容器', date: '2026-02-10', project: 'frontend' },
+    { hash: 'd51e59a', type: 'feat', message: '新增友链申请接口，移除大模型配置中的 enable/order 字段', date: '2026-02-10', project: 'backend' },
     { hash: 'a1f0e01', type: 'feat', message: '新增算法题专属编辑器（代码解法管理、难度/平台选择、AI 生成题解）、文章 AI 优化润色及预览对比弹窗、友链页面，优化管理后台表格布局、导航栏响应式适配及文章列表刷新', date: '2026-02-07', project: 'frontend' },
     { hash: 'a1f0e02', type: 'feat', message: '文章模型新增 ext 扩展字段（兼容旧算法题数据），新增 AI 算法题解生成和文章优化润色接口，优化算法题 AI 提示词', date: '2026-02-07', project: 'backend' },
     // 2025-12

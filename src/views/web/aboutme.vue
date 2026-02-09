@@ -19,7 +19,7 @@
                 <h3 id="所获荣誉">所获荣誉</h3>
                 <p>2019-2020学年度国家奖学金：</p>
                 <figure><img
-                        src="https://xiaofan-blog-image.oss-cn-beijing.aliyuncs.com/2019-2020%E5%AD%A6%E5%B9%B4%E5%BA%A6%E5%9B%BD%E5%AE%B6%E5%A5%96%E5%AD%A6%E9%87%91_1642224825075.jpg"
+                        src="https://xiaofan-image.oss-cn-beijing.aliyuncs.com/blog/uploads/2026-02-10/jpg/01-48-35_Image_1770657271301_785.jpg"
                         alt="2019-2020学年度国家奖学金" style="width: 250px; height: 500px;"></figure>
                 <p>2019-2020学年度沈航榜样：</p>
                 <figure><img
