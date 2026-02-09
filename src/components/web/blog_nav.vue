@@ -381,7 +381,7 @@ getData()
         left: -280px;
         width: 280px;
         height: 100vh;
-        background: rgba(255, 255, 255, 0.9);
+        background: var(--color-bg-1);
         backdrop-filter: blur(10px);
         z-index: 1000;
         transition: left 0.3s ease;
@@ -492,8 +492,8 @@ getData()
         a {
           display: inline-block;
           padding: 8px 20px;
-          background: #f5f5f5;
-          color: #666666;
+          background: var(--color-fill-2);
+          color: var(--color-text-2);
           border-radius: 20px;
           transition: all 0.3s ease;
           font-weight: 600;
