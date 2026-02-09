@@ -115,4 +115,26 @@ getData()
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .blog_home_welcome {
+    padding: 12px;
+    background-size: 200px;
+
+    .title {
+      font-size: 16px;
+    }
+
+    .statistics {
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+
+      > span {
+        margin-right: 0;
+      }
+    }
+  }
+}
 </style>

@@ -211,4 +211,20 @@ function inList(name: string): boolean {
     margin-right: 0;
   }
 }
+
+@media screen and (max-width: 768px) {
+  .blog_tabs {
+    padding: 0 10px;
+    font-size: 12px;
+
+    .blog_tab {
+      padding: 2px 5px;
+      margin-right: 5px;
+    }
+
+    .close_all_tab {
+      right: 10px;
+    }
+  }
+}
 </style>

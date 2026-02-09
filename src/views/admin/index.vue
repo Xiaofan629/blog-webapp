@@ -196,13 +196,13 @@ function goIndex() {
     }
 
     main {
-      width: 100%;
+      width: 100% !important;
 
       .blog_head {
         padding: 0 10px;
 
         .mobile_menu_btn {
-          display: flex;
+          display: flex !important;
           align-items: center;
         }
       }
