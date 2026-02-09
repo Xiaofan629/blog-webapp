@@ -3,7 +3,7 @@
     <div class="mobile_menu_overlay" v-if="mobileMenuVisible" @click="mobileMenuVisible = false"></div>
     <aside :class="{collapsed: store.collapsed, mobile_show: mobileMenuVisible}">
       <Blog_logo></Blog_logo>
-      <Blog_menu></Blog_menu>
+      <Blog_menu @menu-click="mobileMenuVisible = false"></Blog_menu>
     </aside>
     <main :class="{isLaptops: isLaptops1}">
       <div class="blog_head">

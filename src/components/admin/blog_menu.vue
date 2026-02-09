@@ -130,7 +130,10 @@ function collapse(collapsed: boolean) {
 }
 
 
+const emit = defineEmits(['menuClick'])
+
 function clickMenu(name: string) {
+  emit('menuClick')
   router.push({
     name: name,
   })
