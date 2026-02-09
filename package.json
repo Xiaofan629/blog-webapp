@@ -20,6 +20,7 @@
     "nprogress": "^0.2.0",
     "pinia": "^2.1.6",
     "swiper": "^10.3.0",
+    "vibe-kanban-web-companion": "^0.0.5",
     "vue": "^3.3.4",
     "vue-cropper": "^1.1.1",
     "vue-json-pretty": "^2.2.4",
