@@ -33,6 +33,11 @@ const router = createRouter({
                     component: () => import('../views/web/chat.vue'),
                 },
                 {
+                    path: "multi-ai",
+                    name: "multi_ai",
+                    component: () => import('../views/web/multi_ai.vue'),
+                },
+                {
                     path: "bigModel",
                     name: "bigModel",
                     component: () => import('../views/web/big_model/index.vue'),
