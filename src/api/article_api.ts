@@ -185,6 +185,37 @@ export function articleAISummaryApi(data: AIArticleSummaryRequest): Promise<base
     return useAxios.post("/api/article/ai_summary", data)
 }
 
+// LeetCode 题目获取响应
+export interface FetchLeetCodeResponse {
+    title: string
+    content: string
+    difficulty: string
+}
+
+// 获取题目描述（通过 Vite 代理请求 LeetCode GraphQL）
+export async function fetchProblemApi(platform: string, problemLink: string): Promise<FetchLeetCodeResponse | null> {
+    if (platform !== 'LeetCode') return null
+    const match = problemLink.match(/\/problems\/([^/]+)/)
+    if (!match) return null
+
+    const resp = await fetch('/leetcode-api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            query: `query{question(titleSlug:"${match[1]}"){title translatedTitle translatedContent difficulty}}`,
+            variables: {}
+        })
+    })
+    const json = await resp.json()
+    const q = json?.data?.question
+    if (!q) return null
+    return {
+        title: q.translatedTitle || q.title || '',
+        content: q.translatedContent || q.content || '',
+        difficulty: q.difficulty || ''
+    }
+}
+
 // AI 优化文章请求参数
 export interface AIArticleOptimizeRequest {
     content: string

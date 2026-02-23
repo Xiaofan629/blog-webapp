@@ -24,7 +24,7 @@
         <!-- 算法题编辑区域 -->
         <template v-if="data.category === '算法题'">
           <a-divider>算法题信息</a-divider>
-          <BlogAlgorithmEditor v-model="algorithmForm" @ai-generated="onAIGenerated" />
+          <BlogAlgorithmEditor v-model="algorithmForm" @ai-generated="onAIGenerated" @title-fetched="(t: string) => data.title = t" />
         </template>
 
         <!-- Markdown 编辑器 -->
@@ -90,7 +90,7 @@ const algorithmForm = reactive({
 
 // AI 生成回调
 function onAIGenerated(aiData: { title: string; abstract: string; content: string }) {
-  data.title = aiData.title
+  if (!data.title) data.title = aiData.title
   data.abstract = aiData.abstract
   data.content = aiData.content
 }

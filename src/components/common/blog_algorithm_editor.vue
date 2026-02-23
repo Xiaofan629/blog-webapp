@@ -25,6 +25,7 @@
           <a-radio :value="2"><a-tag color="orange">中等</a-tag></a-radio>
           <a-radio :value="3"><a-tag color="red">困难</a-tag></a-radio>
         </a-radio-group>
+        <a-spin v-if="fetchLoading" size="small" style="margin-left: 8px" />
       </a-form-item>
       <a-form-item label="题目内容">
         <a-textarea
@@ -114,7 +115,7 @@
 import { computed, ref } from 'vue'
 import { IconPlus, IconDelete, IconRobot, IconLaunch } from '@arco-design/web-vue/es/icon'
 import { Message } from '@arco-design/web-vue'
-import { articleAISummaryApi } from '@/api/article_api'
+import { articleAISummaryApi, fetchProblemApi } from '@/api/article_api'
 import type { CodeSolution } from '@/api/article_api'
 
 interface AlgorithmForm {
@@ -129,7 +130,7 @@ const props = defineProps<{
   modelValue: AlgorithmForm
 }>()
 
-const emit = defineEmits(['update:modelValue', 'ai-generated'])
+const emit = defineEmits(['update:modelValue', 'ai-generated', 'title-fetched'])
 
 // 直接操作父组件传入的 reactive 对象，保持数据同步
 const form = props.modelValue
@@ -142,12 +143,37 @@ const platformRules: [RegExp, string][] = [
   [/codeforces\.com/, 'Codeforces'],
 ]
 
-function onLinkInput() {
+// 支持自动获取的平台列表
+const supportedPlatforms = ['LeetCode']
+
+const fetchLoading = ref(false)
+
+async function onLinkInput() {
   const link = form.problem_link.trim()
   if (!link) return
   for (const [pattern, name] of platformRules) {
     if (pattern.test(link)) {
       form.platform = name
+      // 支持的平台自动获取题目信息
+      if (supportedPlatforms.includes(name)) {
+        fetchLoading.value = true
+        try {
+          const res = await fetchProblemApi(name, link)
+          if (res) {
+            if (res.content) form.problem_content = res.content
+            if (res.title) emit('title-fetched', res.title)
+            const diffMap: Record<string, number> = { 'Easy': 1, 'Medium': 2, 'Hard': 3 }
+            if (res.difficulty && diffMap[res.difficulty]) {
+              form.difficulty = diffMap[res.difficulty]
+            }
+            Message.success('题目信息获取成功')
+          }
+        } catch (_) {
+          Message.warning('自动获取题目失败，请手动填写')
+        } finally {
+          fetchLoading.value = false
+        }
+      }
       return
     }
   }
@@ -176,8 +202,7 @@ function removeCodeSolution(index: number) {
 
 // 是否可以生成
 const canGenerate = computed(() => {
-  return form.problem_content &&
-         form.code_list.some(c => c.code.trim())
+  return form.problem_content && form.code_list.some(c => c.code.trim())
 })
 
 // AI 生成
@@ -199,6 +224,8 @@ async function generateArticle() {
     })
 
     if (res.data) {
+      // 在 AI 生成内容前拼接题目描述
+      res.data.content = `## 题目描述\n\n${form.problem_content}\n\n---\n\n${res.data.content}`
       emit('ai-generated', res.data)
       Message.success('AI 生成成功')
     }
