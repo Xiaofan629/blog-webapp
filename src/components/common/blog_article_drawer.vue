@@ -90,7 +90,7 @@ const algorithmForm = reactive({
 
 // AI 生成回调
 function onAIGenerated(aiData: { title: string; abstract: string; content: string }) {
-  data.title = aiData.title
+  if (!data.title) data.title = aiData.title
   data.abstract = aiData.abstract
   data.content = aiData.content
 }
