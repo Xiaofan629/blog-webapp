@@ -145,12 +145,24 @@ const platformRules: [RegExp, string][] = [
   [/codeforces\.com/, 'Codeforces'],
 ]
 
-function onLinkInput() {
+async function onLinkInput() {
   const link = form.problem_link.trim()
   if (!link) return
   for (const [pattern, name] of platformRules) {
     if (pattern.test(link)) {
       form.platform = name
+      // LeetCode 链接自动获取难度
+      if (name === 'LeetCode') {
+        try {
+          const res = await fetchLeetCodeProblemApi(link)
+          if (res.data?.difficulty) {
+            const diffMap: Record<string, number> = { 'Easy': 1, 'Medium': 2, 'Hard': 3 }
+            if (diffMap[res.data.difficulty]) {
+              form.difficulty = diffMap[res.data.difficulty]
+            }
+          }
+        } catch (_) { /* 忽略，用户可手动选择 */ }
+      }
       return
     }
   }
