@@ -31,6 +31,11 @@ export default defineConfig(({mode}) => {
                     target: serverUrl,
                     changeOrigin: true,
                 },
+                "/leetcode-api": {
+                    target: "https://leetcode.cn",
+                    changeOrigin: true,
+                    rewrite: (path) => path.replace(/^\/leetcode-api/, "/graphql"),
+                },
                 "/ws":{
                     target: wsUrl,
                     changeOrigin: true,
