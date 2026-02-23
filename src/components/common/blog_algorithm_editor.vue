@@ -207,15 +207,15 @@ async function generateArticle() {
     if (isLeetCode.value) {
       Message.info('正在获取 LeetCode 题目描述...')
       const lcRes = await fetchLeetCodeProblemApi(form.problem_link)
-      if (!lcRes.data?.content) {
+      if (!lcRes?.content) {
         Message.error('获取 LeetCode 题目失败')
         return
       }
-      problemContent = lcRes.data.content
+      problemContent = lcRes.content
       // 自动设置难度
       const diffMap: Record<string, number> = { 'Easy': 1, 'Medium': 2, 'Hard': 3 }
-      if (lcRes.data.difficulty && diffMap[lcRes.data.difficulty]) {
-        form.difficulty = diffMap[lcRes.data.difficulty]
+      if (lcRes.difficulty && diffMap[lcRes.difficulty]) {
+        form.difficulty = diffMap[lcRes.difficulty]
       }
     }
 

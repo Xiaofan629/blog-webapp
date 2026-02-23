@@ -192,9 +192,32 @@ export interface FetchLeetCodeResponse {
     difficulty: string
 }
 
-// 获取 LeetCode 题目描述
-export function fetchLeetCodeProblemApi(problem_link: string): Promise<baseResponse<FetchLeetCodeResponse>> {
-    return useAxios.post("/api/article/fetch_leetcode", { problem_link })
+// 获取 LeetCode 题目描述（前端直接请求 LeetCode GraphQL，绕过 Cloudflare）
+export async function fetchLeetCodeProblemApi(problemLink: string): Promise<FetchLeetCodeResponse | null> {
+    const match = problemLink.match(/\/problems\/([^/]+)/)
+    if (!match) return null
+    const slug = match[1]
+
+    const isCN = /leetcode\.cn/.test(problemLink)
+    const apiURL = isCN ? 'https://leetcode.cn/graphql' : 'https://leetcode.com/graphql'
+    const fields = isCN
+        ? 'title translatedTitle translatedContent difficulty'
+        : 'title content difficulty'
+
+    const resp = await fetch(apiURL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: `query{question(titleSlug:"${slug}"){${fields}}}` })
+    })
+    const json = await resp.json()
+    const q = json?.data?.question
+    if (!q) return null
+
+    return {
+        title: q.translatedTitle || q.title || '',
+        content: q.translatedContent || q.content || '',
+        difficulty: q.difficulty || ''
+    }
 }
 
 // AI 优化文章请求参数
