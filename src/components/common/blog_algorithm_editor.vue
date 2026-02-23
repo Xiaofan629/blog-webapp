@@ -20,11 +20,12 @@
         </a-select>
       </a-form-item>
       <a-form-item label="难度">
-        <a-radio-group v-model="form.difficulty">
+        <a-radio-group v-model="form.difficulty" :disabled="isLeetCode">
           <a-radio :value="1"><a-tag color="green">简单</a-tag></a-radio>
           <a-radio :value="2"><a-tag color="orange">中等</a-tag></a-radio>
           <a-radio :value="3"><a-tag color="red">困难</a-tag></a-radio>
         </a-radio-group>
+        <a-tag v-if="isLeetCode" color="arcoblue" style="margin-left: 8px">AI 生成时自动获取</a-tag>
       </a-form-item>
       <a-form-item v-if="!isLeetCode" label="题目内容">
         <a-textarea
@@ -145,24 +146,12 @@ const platformRules: [RegExp, string][] = [
   [/codeforces\.com/, 'Codeforces'],
 ]
 
-async function onLinkInput() {
+function onLinkInput() {
   const link = form.problem_link.trim()
   if (!link) return
   for (const [pattern, name] of platformRules) {
     if (pattern.test(link)) {
       form.platform = name
-      // LeetCode 链接自动获取难度
-      if (name === 'LeetCode') {
-        try {
-          const res = await fetchLeetCodeProblemApi(link)
-          if (res.data?.difficulty) {
-            const diffMap: Record<string, number> = { 'Easy': 1, 'Medium': 2, 'Hard': 3 }
-            if (diffMap[res.data.difficulty]) {
-              form.difficulty = diffMap[res.data.difficulty]
-            }
-          }
-        } catch (_) { /* 忽略，用户可手动选择 */ }
-      }
       return
     }
   }
