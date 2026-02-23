@@ -192,31 +192,9 @@ export interface FetchLeetCodeResponse {
     difficulty: string
 }
 
-// 获取 LeetCode 题目描述（通过 Vite 代理转发，避免 CORS）
-export async function fetchLeetCodeProblemApi(problemLink: string): Promise<FetchLeetCodeResponse | null> {
-    const match = problemLink.match(/\/problems\/([^/]+)/)
-    if (!match) return null
-    const slug = match[1]
-
-    const isCN = /leetcode\.cn/.test(problemLink)
-    const fields = isCN
-        ? 'title translatedTitle translatedContent difficulty'
-        : 'title content difficulty'
-
-    const resp = await fetch('/leetcode-api', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: `query{question(titleSlug:"${slug}"){${fields}}}`, variables: {} })
-    })
-    const json = await resp.json()
-    const q = json?.data?.question
-    if (!q) return null
-
-    return {
-        title: q.translatedTitle || q.title || '',
-        content: q.translatedContent || q.content || '',
-        difficulty: q.difficulty || ''
-    }
+// 获取 LeetCode 题目描述（通过后端代理请求）
+export function fetchLeetCodeProblemApi(problem_link: string): Promise<baseResponse<FetchLeetCodeResponse>> {
+    return useAxios.post("/api/article/fetch_leetcode", { problem_link })
 }
 
 // AI 优化文章请求参数
