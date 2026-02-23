@@ -20,22 +20,19 @@
         </a-select>
       </a-form-item>
       <a-form-item label="难度">
-        <a-radio-group v-model="form.difficulty" :disabled="isLeetCode">
+        <a-radio-group v-model="form.difficulty">
           <a-radio :value="1"><a-tag color="green">简单</a-tag></a-radio>
           <a-radio :value="2"><a-tag color="orange">中等</a-tag></a-radio>
           <a-radio :value="3"><a-tag color="red">困难</a-tag></a-radio>
         </a-radio-group>
-        <a-tag v-if="isLeetCode" color="arcoblue" style="margin-left: 8px">AI 生成时自动获取</a-tag>
+        <a-spin v-if="fetchLoading" size="small" style="margin-left: 8px" />
       </a-form-item>
-      <a-form-item v-if="!isLeetCode" label="题目内容">
+      <a-form-item label="题目内容">
         <a-textarea
           v-model="form.problem_content"
           placeholder="粘贴题目内容（支持 Markdown）"
           :auto-size="{minRows: 6, maxRows: 12}"
         ></a-textarea>
-      </a-form-item>
-      <a-form-item v-else label="题目内容">
-        <a-tag color="arcoblue">LeetCode 题目将在 AI 生成时自动获取</a-tag>
       </a-form-item>
     </a-form>
 
@@ -146,12 +143,36 @@ const platformRules: [RegExp, string][] = [
   [/codeforces\.com/, 'Codeforces'],
 ]
 
-function onLinkInput() {
+// 支持自动获取的平台列表
+const supportedPlatforms = ['LeetCode']
+
+const fetchLoading = ref(false)
+
+async function onLinkInput() {
   const link = form.problem_link.trim()
   if (!link) return
   for (const [pattern, name] of platformRules) {
     if (pattern.test(link)) {
       form.platform = name
+      // 支持的平台自动获取题目信息
+      if (supportedPlatforms.includes(name)) {
+        fetchLoading.value = true
+        try {
+          const res = await fetchProblemApi(name, link)
+          if (res.data) {
+            if (res.data.content) form.problem_content = res.data.content
+            const diffMap: Record<string, number> = { 'Easy': 1, 'Medium': 2, 'Hard': 3 }
+            if (res.data.difficulty && diffMap[res.data.difficulty]) {
+              form.difficulty = diffMap[res.data.difficulty]
+            }
+            Message.success('题目信息获取成功')
+          }
+        } catch (_) {
+          Message.warning('自动获取题目失败，请手动填写')
+        } finally {
+          fetchLoading.value = false
+        }
+      }
       return
     }
   }
@@ -178,16 +199,9 @@ function removeCodeSolution(index: number) {
   }
 }
 
-// 是否是 LeetCode 平台
-const isLeetCode = computed(() => {
-  return form.platform === 'LeetCode' && form.problem_link.trim() !== ''
-})
-
 // 是否可以生成
 const canGenerate = computed(() => {
-  const hasCode = form.code_list.some(c => c.code.trim())
-  if (isLeetCode.value) return hasCode
-  return form.problem_content && hasCode
+  return form.problem_content && form.code_list.some(c => c.code.trim())
 })
 
 // AI 生成
@@ -201,26 +215,8 @@ async function generateArticle() {
 
   aiLoading.value = true
   try {
-    let problemContent = form.problem_content
-
-    // LeetCode 平台自动获取题目描述
-    if (isLeetCode.value) {
-      Message.info('正在获取 LeetCode 题目描述...')
-      const lcRes = await fetchProblemApi(form.platform, form.problem_link)
-      if (!lcRes.data?.content) {
-        Message.error('获取 LeetCode 题目失败')
-        return
-      }
-      problemContent = lcRes.data.content
-      // 自动设置难度
-      const diffMap: Record<string, number> = { 'Easy': 1, 'Medium': 2, 'Hard': 3 }
-      if (lcRes.data.difficulty && diffMap[lcRes.data.difficulty]) {
-        form.difficulty = diffMap[lcRes.data.difficulty]
-      }
-    }
-
     const res = await articleAISummaryApi({
-      problem_content: problemContent,
+      problem_content: form.problem_content,
       code_list: form.code_list.filter(c => c.code.trim()),
       difficulty: form.difficulty,
       platform: form.platform
@@ -228,9 +224,7 @@ async function generateArticle() {
 
     if (res.data) {
       // 在 AI 生成内容前拼接题目描述
-      if (isLeetCode.value && problemContent) {
-        res.data.content = `## 题目描述\n\n${problemContent}\n\n---\n\n${res.data.content}`
-      }
+      res.data.content = `## 题目描述\n\n${form.problem_content}\n\n---\n\n${res.data.content}`
       emit('ai-generated', res.data)
       Message.success('AI 生成成功')
     }
