@@ -185,6 +185,18 @@ export function articleAISummaryApi(data: AIArticleSummaryRequest): Promise<base
     return useAxios.post("/api/article/ai_summary", data)
 }
 
+// LeetCode 题目获取响应
+export interface FetchLeetCodeResponse {
+    title: string
+    content: string
+    difficulty: string
+}
+
+// 获取 LeetCode 题目描述
+export function fetchLeetCodeProblemApi(problem_link: string): Promise<baseResponse<FetchLeetCodeResponse>> {
+    return useAxios.post("/api/article/fetch_leetcode", { problem_link })
+}
+
 // AI 优化文章请求参数
 export interface AIArticleOptimizeRequest {
     content: string

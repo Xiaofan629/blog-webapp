@@ -26,12 +26,15 @@
           <a-radio :value="3"><a-tag color="red">困难</a-tag></a-radio>
         </a-radio-group>
       </a-form-item>
-      <a-form-item label="题目内容">
+      <a-form-item v-if="!isLeetCode" label="题目内容">
         <a-textarea
           v-model="form.problem_content"
           placeholder="粘贴题目内容（支持 Markdown）"
           :auto-size="{minRows: 6, maxRows: 12}"
         ></a-textarea>
+      </a-form-item>
+      <a-form-item v-else label="题目内容">
+        <a-tag color="arcoblue">LeetCode 题目将在 AI 生成时自动获取</a-tag>
       </a-form-item>
     </a-form>
 
@@ -114,7 +117,7 @@
 import { computed, ref } from 'vue'
 import { IconPlus, IconDelete, IconRobot, IconLaunch } from '@arco-design/web-vue/es/icon'
 import { Message } from '@arco-design/web-vue'
-import { articleAISummaryApi } from '@/api/article_api'
+import { articleAISummaryApi, fetchLeetCodeProblemApi } from '@/api/article_api'
 import type { CodeSolution } from '@/api/article_api'
 
 interface AlgorithmForm {
@@ -174,10 +177,16 @@ function removeCodeSolution(index: number) {
   }
 }
 
+// 是否是 LeetCode 平台
+const isLeetCode = computed(() => {
+  return form.platform === 'LeetCode' && form.problem_link.trim() !== ''
+})
+
 // 是否可以生成
 const canGenerate = computed(() => {
-  return form.problem_content &&
-         form.code_list.some(c => c.code.trim())
+  const hasCode = form.code_list.some(c => c.code.trim())
+  if (isLeetCode.value) return hasCode
+  return form.problem_content && hasCode
 })
 
 // AI 生成
@@ -191,14 +200,36 @@ async function generateArticle() {
 
   aiLoading.value = true
   try {
+    let problemContent = form.problem_content
+
+    // LeetCode 平台自动获取题目描述
+    if (isLeetCode.value) {
+      Message.info('正在获取 LeetCode 题目描述...')
+      const lcRes = await fetchLeetCodeProblemApi(form.problem_link)
+      if (!lcRes.data?.content) {
+        Message.error('获取 LeetCode 题目失败')
+        return
+      }
+      problemContent = lcRes.data.content
+      // 自动设置难度
+      const diffMap: Record<string, number> = { 'Easy': 1, 'Medium': 2, 'Hard': 3 }
+      if (lcRes.data.difficulty && diffMap[lcRes.data.difficulty]) {
+        form.difficulty = diffMap[lcRes.data.difficulty]
+      }
+    }
+
     const res = await articleAISummaryApi({
-      problem_content: form.problem_content,
+      problem_content: problemContent,
       code_list: form.code_list.filter(c => c.code.trim()),
       difficulty: form.difficulty,
       platform: form.platform
     })
 
     if (res.data) {
+      // 在 AI 生成内容前拼接题目描述
+      if (isLeetCode.value && problemContent) {
+        res.data.content = `## 题目描述\n\n${problemContent}\n\n---\n\n${res.data.content}`
+      }
       emit('ai-generated', res.data)
       Message.success('AI 生成成功')
     }
