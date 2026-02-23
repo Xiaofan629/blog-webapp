@@ -192,9 +192,9 @@ export interface FetchLeetCodeResponse {
     difficulty: string
 }
 
-// 获取 LeetCode 题目描述（通过后端代理请求）
-export function fetchLeetCodeProblemApi(problem_link: string): Promise<baseResponse<FetchLeetCodeResponse>> {
-    return useAxios.post("/api/article/fetch_leetcode", { problem_link })
+// 获取题目描述（通过后端代理，支持多平台）
+export function fetchProblemApi(platform: string, problem_link: string): Promise<baseResponse<FetchLeetCodeResponse>> {
+    return useAxios.post("/api/article/fetch_problem", { platform, problem_link })
 }
 
 // AI 优化文章请求参数

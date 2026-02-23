@@ -118,7 +118,7 @@
 import { computed, ref } from 'vue'
 import { IconPlus, IconDelete, IconRobot, IconLaunch } from '@arco-design/web-vue/es/icon'
 import { Message } from '@arco-design/web-vue'
-import { articleAISummaryApi, fetchLeetCodeProblemApi } from '@/api/article_api'
+import { articleAISummaryApi, fetchProblemApi } from '@/api/article_api'
 import type { CodeSolution } from '@/api/article_api'
 
 interface AlgorithmForm {
@@ -206,7 +206,7 @@ async function generateArticle() {
     // LeetCode 平台自动获取题目描述
     if (isLeetCode.value) {
       Message.info('正在获取 LeetCode 题目描述...')
-      const lcRes = await fetchLeetCodeProblemApi(form.problem_link)
+      const lcRes = await fetchProblemApi(form.platform, form.problem_link)
       if (!lcRes.data?.content) {
         Message.error('获取 LeetCode 题目失败')
         return
