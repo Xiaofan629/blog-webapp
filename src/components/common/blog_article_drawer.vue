@@ -24,7 +24,7 @@
         <!-- 算法题编辑区域 -->
         <template v-if="data.category === '算法题'">
           <a-divider>算法题信息</a-divider>
-          <BlogAlgorithmEditor v-model="algorithmForm" @ai-generated="onAIGenerated" />
+          <BlogAlgorithmEditor v-model="algorithmForm" @ai-generated="onAIGenerated" @title-fetched="(t: string) => data.title = t" />
         </template>
 
         <!-- Markdown 编辑器 -->

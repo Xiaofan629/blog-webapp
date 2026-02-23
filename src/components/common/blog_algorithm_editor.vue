@@ -130,7 +130,7 @@ const props = defineProps<{
   modelValue: AlgorithmForm
 }>()
 
-const emit = defineEmits(['update:modelValue', 'ai-generated'])
+const emit = defineEmits(['update:modelValue', 'ai-generated', 'title-fetched'])
 
 // 直接操作父组件传入的 reactive 对象，保持数据同步
 const form = props.modelValue
@@ -161,6 +161,7 @@ async function onLinkInput() {
           const res = await fetchProblemApi(name, link)
           if (res) {
             if (res.content) form.problem_content = res.content
+            if (res.title) emit('title-fetched', res.title)
             const diffMap: Record<string, number> = { 'Easy': 1, 'Medium': 2, 'Hard': 3 }
             if (res.difficulty && diffMap[res.difficulty]) {
               form.difficulty = diffMap[res.difficulty]
