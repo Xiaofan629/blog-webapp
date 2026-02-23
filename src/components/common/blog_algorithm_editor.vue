@@ -159,11 +159,11 @@ async function onLinkInput() {
         fetchLoading.value = true
         try {
           const res = await fetchProblemApi(name, link)
-          if (res.data) {
-            if (res.data.content) form.problem_content = res.data.content
+          if (res) {
+            if (res.content) form.problem_content = res.content
             const diffMap: Record<string, number> = { 'Easy': 1, 'Medium': 2, 'Hard': 3 }
-            if (res.data.difficulty && diffMap[res.data.difficulty]) {
-              form.difficulty = diffMap[res.data.difficulty]
+            if (res.difficulty && diffMap[res.difficulty]) {
+              form.difficulty = diffMap[res.difficulty]
             }
             Message.success('题目信息获取成功')
           }
