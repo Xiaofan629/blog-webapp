@@ -32,22 +32,6 @@
             <MdPreview :editor-id="mdID" v-model="data.content" :theme="store.themeString"></MdPreview>
           </article>
 
-          <!-- 算法题代码解法展示 -->
-          <div class="algorithm-codes" v-if="data.category === '算法题' && data.ext?.code_list && data.ext.code_list.length > 0">
-            <div class="codes-header">
-              <IconCode /> 代码解法
-            </div>
-            <div class="code-item" v-for="(code, index) in data.ext.code_list" :key="index">
-              <div class="code-title">
-                <span class="code-index">解法 {{ index + 1 }}</span>
-                <span class="code-name" v-if="code.title">{{ code.title }}</span>
-                <a-tag size="small">{{ code.language }}</a-tag>
-              </div>
-              <div class="code-content">
-                <MdPreview :editor-id="`code-${index}`" :model-value="'```' + code.language + '\n' + code.code + '\n```'" :theme="store.themeString"></MdPreview>
-              </div>
-            </div>
-          </div>
           <div class="next_prev">
             <div class="prev">
               上一篇：
@@ -114,7 +98,7 @@ import "md-editor-v3/lib/preview.css"
 import { useStore } from "@/stores";
 import { articleTagColorList } from "@/global/global";
 import Blog_card from "@/components/common/blog_card.vue";
-import { IconThumbUpFill, IconStarFill, IconDoubleUp, IconMessage, IconLink, IconCode } from "@arco-design/web-vue/es/icon";
+import { IconThumbUpFill, IconStarFill, IconDoubleUp, IconMessage, IconLink } from "@arco-design/web-vue/es/icon";
 import { articleDiggApi, articleCollectsPostApi } from "@/api/article_api";
 import { Message } from "@arco-design/web-vue";
 import { onUnmounted, onMounted } from "vue";
@@ -421,56 +405,6 @@ watch(() => route.params, () => {
           background-color: var(--color-bg-1);
         }
 
-        .algorithm-codes {
-          background-color: var(--color-bg-1);
-          margin-top: 1px;
-          padding: 20px;
-
-          .codes-header {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-          }
-
-          .code-item {
-            margin-bottom: 16px;
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            overflow: hidden;
-
-            &:last-child {
-              margin-bottom: 0;
-            }
-
-            .code-title {
-              padding: 12px 16px;
-              background: var(--color-fill-1);
-              display: flex;
-              align-items: center;
-              gap: 10px;
-              border-bottom: 1px solid var(--color-border);
-
-              .code-index {
-                font-weight: 600;
-                color: var(--active);
-              }
-
-              .code-name {
-                color: var(--color-text-1);
-              }
-            }
-
-            .code-content {
-              .md-editor {
-                border-radius: 0;
-              }
-            }
-          }
-        }
-
         .next_prev {
           background-color: var(--color-bg-1);
           border-radius: 0 0 5px 5px;
@@ -530,15 +464,6 @@ watch(() => route.params, () => {
             .algorithm-meta {
               flex-wrap: wrap;
               gap: 8px;
-            }
-          }
-
-          .algorithm-codes {
-            padding: 15px;
-
-            .code-item .code-title {
-              flex-wrap: wrap;
-              padding: 10px 12px;
             }
           }
 
