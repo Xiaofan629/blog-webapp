@@ -8,6 +8,8 @@ import "@/assets/theme.css"
 import "@/assets/base.css"
 import "font-awesome/css/font-awesome.min.css"
 
+console.log('博客前端应用初始化')
+
 const app = createApp(App)
 app.use(ArcoVue)
 app.use(createPinia())
