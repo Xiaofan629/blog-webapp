@@ -12,6 +12,9 @@ const app = createApp(App)
 app.use(ArcoVue)
 app.use(createPinia())
 app.use(router);
+
+console.log('[App] 正在初始化应用...')
+console.log('[App] Vue 应用实例已创建')
 import "nprogress/nprogress.css";
 
 (window as any).isLaptops = document.documentElement.clientWidth > 1300 && document.documentElement.clientWidth < 1800

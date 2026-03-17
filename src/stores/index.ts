@@ -100,6 +100,7 @@ export const useStore = defineStore('counter', {
             this.collapsed = collapsed
         },
         async setToken(token: string) {
+            console.log('[Store] 正在设置用户Token...')
             this.userInfo.token = token
             // 调用户信息的接口
             let res = await userInfoApi()
