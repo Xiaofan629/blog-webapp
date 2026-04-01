@@ -1,37 +1,111 @@
 <template>
   <div class="blog_tags">
-    <div :class="{item: true, active: active===item.tag}" v-for="item in list">
-      <a href="javascript:void (0)" @click="checkTag(item)">
-        <span>{{ item.tag }}</span>
-        <span>x{{ item.count }}</span>
-      </a>
-    </div>
+    <div ref="chartRef" class="chart-container"></div>
   </div>
 </template>
 
 <script setup lang="ts">
-import {ref} from "vue";
-import router from "@/router";
-import type {tagType} from "@/api/tag_api";
-import {useRoute} from "vue-router";
-import {tagArticleListApi} from "@/api/tag_api";
+import {ref, onMounted, onBeforeUnmount, nextTick} from "vue"
+import router from "@/router"
+import type {tagType} from "@/api/tag_api"
+import {useRoute} from "vue-router"
+import {tagArticleListApi} from "@/api/tag_api"
+import * as echarts from "echarts"
+import "echarts-wordcloud"
 
 const route = useRoute()
 
 const active = ref<string>(route.query.tag as string)
 
-const list = ref<tagType[]>([])
+const chartRef = ref<HTMLElement>()
+let chart: echarts.ECharts | null = null
+let list = ref<tagType[]>([])
+
+const colorPalette = [
+  "#5470c6", "#91cc75", "#fac858", "#ee6666",
+  "#73c0de", "#3ba272", "#fc8452", "#9a60b4",
+  "#ea7ccc", "#48b8d0", "#7b9ce1", "#bd6d6c",
+]
+
+function renderChart() {
+  if (!chartRef.value || list.value.length === 0) return
+
+  if (!chart) {
+    chart = echarts.init(chartRef.value)
+    chart.on("click", (params: any) => {
+      if (params.name) {
+        checkTag({tag: params.name, count: 0} as tagType)
+      }
+    })
+  }
+
+  const data = list.value.map(item => ({
+    name: item.tag,
+    value: item.count,
+  }))
+
+  chart.setOption({
+    tooltip: {
+      show: true,
+      formatter: (params: any) => `${params.name}: ${params.value} 篇`,
+    },
+    series: [{
+      type: "wordCloud",
+      shape: "circle",
+      left: "center",
+      top: "center",
+      width: "90%",
+      height: "90%",
+      sizeRange: [14, 48],
+      rotationRange: [-30, 30],
+      rotationStep: 15,
+      gridSize: 8,
+      drawOutOfBound: false,
+      layoutAnimation: true,
+      textStyle: {
+        fontFamily: "sans-serif",
+        fontWeight: "bold",
+        color: () => {
+          return colorPalette[Math.floor(Math.random() * colorPalette.length)]
+        },
+      },
+      emphasis: {
+        textStyle: {
+          shadowBlur: 10,
+          shadowColor: "rgba(0, 0, 0, 0.3)",
+        },
+      },
+      data,
+    }],
+  })
+}
 
 async function getData() {
   let res = await tagArticleListApi()
   list.value = res.data
+  await nextTick()
+  renderChart()
 }
 
-getData()
+onMounted(() => {
+  getData()
+  window.addEventListener("resize", handleResize)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener("resize", handleResize)
+  if (chart) {
+    chart.dispose()
+    chart = null
+  }
+})
+
+function handleResize() {
+  chart?.resize()
+}
 
 function checkTag(item: tagType) {
   if (active.value === item.tag) {
-    // 第二次点一样的
     active.value = ""
   } else {
     active.value = item.tag
@@ -39,90 +113,19 @@ function checkTag(item: tagType) {
 
   router.push({
     query: {
-      tag: active.value
-    }
+      tag: active.value,
+    },
   })
 }
-
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .blog_tags {
-  position: relative;
+  width: 100%;
 
-  @keyframes box_move {
-    0% {
-      left: -20px;
-      top: -20px;
-    }
-    25% {
-      left: 100%;
-      top: -20px;
-    }
-    50% {
-      left: 100%;
-      top: 100%;
-    }
-    75% {
-      top: 100%;
-      left: -20px;
-    }
-    100% {
-      left: -20px;
-      top: -20px;
-    }
-  }
-
-  &::after {
-    display: block;
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    background-color: var(--active);
-    content: "";
-    left: -20px;
-    top: -20px;
-    animation-name: box_move; // 应用哪个动画
-    animation-duration: 5s; // 动画执行的时间
-    animation-iteration-count: infinite; // 重复执行
-  }
-
-  .item {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-text-2);
-    background-color: var(--color-fill-1);
-    width: 50%;
-    height: 40px;
-
-    &:nth-child(4n+1), &:nth-child(4n+2) {
-      background-color: var(--color-fill-2);
-    }
-
-    &:nth-child(4n+1), &:nth-child(4n+3) {
-      border-right: 1px solid var(--bg);
-    }
-
-    a {
-      color: var(--color-text-2);
-      text-decoration: none;
-    }
-
-    &.active {
-      a {
-        color: var(--active);
-      }
-    }
-
-    span:nth-child(1) {
-      margin-right: 5px;
-
-    }
-
-    span:nth-child(2) {
-      font-size: 12px;
-    }
+  .chart-container {
+    width: 100%;
+    height: 280px;
   }
 }
 </style>
